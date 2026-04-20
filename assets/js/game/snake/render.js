@@ -8,8 +8,8 @@ export function createRenderer(canvas, config) {
 
   canvas.width  = cssW * dpr;
   canvas.height = cssH * dpr;
-  canvas.style.width  = "100%";
-  canvas.style.height = "auto";
+  // Display size capped by .pd__canvas CSS (min(100%, 512px), aspect-ratio 1/1).
+  // Don't set canvas.style.width here — would override responsive CSS.
 
   const ctx = canvas.getContext("2d", { willReadFrequently: false });
   ctx.scale(dpr, dpr);

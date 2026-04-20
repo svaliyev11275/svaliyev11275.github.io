@@ -2,9 +2,14 @@
    Sources: keyboard (e.code), on-screen [data-action] buttons (pointer).
    Reference: CLAUDE.md §B.3.
 
+   Two action sets:
+     held    — actions currently held down. Drives has().
+     pressed — actions pressed since last consume(). Drives consume().
+                Survives a fast keydown+keyup pair so a single tap is never lost.
+
    Returned API:
      has(action)     — boolean: is the action currently held?
-     consume(action) — boolean: was it set, then clear it (for one-shot like "pause").
+     consume(action) — boolean: was action pressed since last consume? Clears it.
 */
 
 const KEYMAP = {
@@ -14,38 +19,42 @@ const KEYMAP = {
 };
 
 export function createInput(keyTarget = window) {
-  const actions = new Set();
+  const held = new Set();
+  const pressed = new Set();
 
   keyTarget.addEventListener("keydown", (e) => {
     const a = KEYMAP[e.code];
     if (!a) return;
-    actions.add(a);
+    if (e.repeat) { pressed.add(a); return; }   // OS key-repeat: count as new press
+    held.add(a);
+    pressed.add(a);
     e.preventDefault();
   });
 
   keyTarget.addEventListener("keyup", (e) => {
     const a = KEYMAP[e.code];
     if (!a) return;
-    actions.delete(a);
+    held.delete(a);
   });
 
   document.querySelectorAll("[data-action]").forEach((btn) => {
     const a = btn.dataset.action;
     btn.addEventListener("pointerdown", (e) => {
-      actions.add(a);
+      held.add(a);
+      pressed.add(a);
       e.preventDefault();
     });
-    btn.addEventListener("pointerup",     () => actions.delete(a));
-    btn.addEventListener("pointercancel", () => actions.delete(a));
-    btn.addEventListener("pointerleave",  () => actions.delete(a));
+    btn.addEventListener("pointerup",     () => held.delete(a));
+    btn.addEventListener("pointercancel", () => held.delete(a));
+    btn.addEventListener("pointerleave",  () => held.delete(a));
   });
 
   return {
-    has(a) { return actions.has(a); },
+    has(a) { return held.has(a); },
     consume(a) {
-      const held = actions.has(a);
-      if (held) actions.delete(a);
-      return held;
+      const wasPressed = pressed.has(a);
+      pressed.delete(a);
+      return wasPressed;
     },
   };
 }
