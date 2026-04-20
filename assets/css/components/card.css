@@ -93,8 +93,26 @@
   font-size: var(--step--1);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--ink-subtle);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   padding: var(--s-1) var(--s-2);
-  border: 1px solid var(--rule);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: var(--radius-sm);
+}
+
+/* Per-project accent scoping — each card overrides --accent locally so
+   tag colors + focus ring + hover border all track the project palette. */
+.card--snake { --accent: var(--accent-snake); }
+.card--2048  { --accent: var(--accent-2048); }
+.card--flow  { --accent: var(--accent-flow); }
+
+/* Coursework: neutral gray accent for P2 Hour of Code + P3 Robotics. */
+.card--coursework { --accent: var(--ink-muted); }
+
+/* Placeholder [STACK] tag — dashed border, softer, reads as "needs filling" */
+.card__tag--placeholder {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink-subtle);
+  border-color: var(--rule);
 }
