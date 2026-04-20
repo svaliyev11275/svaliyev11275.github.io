@@ -1,7 +1,7 @@
-/* theme.js — wires the nav theme toggle button.
+/* theme.js — wires the nav theme switch (role="switch" toggle).
    The inline <script> in each page's <head> already applied the stored theme
-   synchronously to prevent a flash of unwanted theme. This module handles the
-   user-facing toggle + persistence. */
+   synchronously to prevent a flash of unwanted theme. This module handles
+   the user-facing toggle + persistence + ARIA state. */
 
 const ROOT = document.documentElement;
 
@@ -23,10 +23,22 @@ function applyTheme(theme) {
   }
 }
 
+function reflectState() {
+  const isDark = currentTheme() === "dark";
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-checked", String(isDark));
+    btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  });
+}
+
+reflectState();
+
 document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    applyTheme(next);
-    btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
+    reflectState();
   });
 });
+
+// Track OS preference changes — reflect if user hasn't picked an override.
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", reflectState);
