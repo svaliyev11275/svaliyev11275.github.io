@@ -77,8 +77,14 @@ const loop = createLoop({
         }
 
         if (before === "playing" && state.status === "over") {
-          if (state.hiscore > stored) {
-            localStorage.setItem(CONFIG.storageKey, String(state.hiscore));
+          const onDisk = Number(localStorage.getItem(CONFIG.storageKey)) || 0;
+          if (state.hiscore > onDisk) {
+            try {
+              localStorage.setItem(CONFIG.storageKey, String(state.hiscore));
+            } catch (err) {
+              // Safari private mode, disabled storage, quota exceeded — log and carry on.
+              console.warn("snake: hiscore persist failed", err);
+            }
           }
           announce(`Game over. Score ${state.score}. Best ${state.hiscore}.`);
           SFX.over();

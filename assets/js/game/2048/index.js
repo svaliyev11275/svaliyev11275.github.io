@@ -26,12 +26,20 @@ const renderer = createRenderer(tilesEl, overlayEl, overlayTitle, overlayBtn, ov
 
 function announce(msg) { if (announcer) announcer.textContent = msg; }
 
+function persistHiscore(value) {
+  try {
+    localStorage.setItem(CONFIG.storageKey, String(value));
+  } catch (err) {
+    // Safari private mode, disabled storage, quota exceeded — log and carry on.
+    console.warn("2048: hiscore persist failed", err);
+  }
+}
+
 function syncHUD() {
   scoreEl.textContent = String(state.score);
   hiEl.textContent    = String(state.hiscore);
-  if (state.hiscore > stored) {
-    localStorage.setItem(CONFIG.storageKey, String(state.hiscore));
-  }
+  const onDisk = Number(localStorage.getItem(CONFIG.storageKey)) || 0;
+  if (state.hiscore > onDisk) persistHiscore(state.hiscore);
 }
 
 function applyMove(dir) {
