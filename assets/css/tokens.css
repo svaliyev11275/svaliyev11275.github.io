@@ -72,8 +72,13 @@
   --dur-lg: 600ms;
 }
 
+/* Dark palette — applied in two cases:
+   1. OS prefers-color-scheme is dark AND user has not explicitly picked light
+   2. User explicitly toggled to dark via the nav button
+   The [data-theme="light"] and [data-theme="dark"] overrides win over OS pref. */
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg:          #111114;
     --bg-elevated: #17171B;
     --ink:         #F2F0EA;
@@ -83,6 +88,24 @@
     --accent:      #3FB5B5;
     --accent-soft: #0F2A2A;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg:          #111114;
+  --bg-elevated: #17171B;
+  --ink:         #F2F0EA;
+  --ink-muted:   #B5B2AA;
+  --ink-subtle:  #6E6B63;
+  --rule:        #2A2A2F;
+  --accent:      #3FB5B5;
+  --accent-soft: #0F2A2A;
+}
+
+/* Tell the UA about the active scheme so native form controls + scrollbars match */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
 }
 
 @media (prefers-reduced-motion: reduce) {

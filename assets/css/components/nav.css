@@ -83,6 +83,19 @@
   height: 20px;
 }
 
+/* Theme toggle: show moon in light mode (click → dark), sun in dark mode. */
+.site-nav__theme-toggle { cursor: pointer; }
+.site-nav__theme-toggle .icon-sun  { display: none; }
+.site-nav__theme-toggle .icon-moon { display: block; }
+
+:root[data-theme="dark"] .site-nav__theme-toggle .icon-sun  { display: block; }
+:root[data-theme="dark"] .site-nav__theme-toggle .icon-moon { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-nav__theme-toggle .icon-sun  { display: block; }
+  :root:not([data-theme="light"]) .site-nav__theme-toggle .icon-moon { display: none; }
+}
+
 /* ---------- Mobile hamburger via <details> ---------- */
 
 .site-nav__menu {

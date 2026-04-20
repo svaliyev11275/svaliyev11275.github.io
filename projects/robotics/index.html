@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <script>
+    (function(){var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;})();
+  </script>
+
   <title>Robotics — [NAME] · SITE 1101</title>
   <meta name="description" content="[STUDENT FILLS — short summary of the robotics activity, what was built, what was learned].">
   <link rel="canonical" href="https://[USER].github.io/SITE-1101/projects/robotics/">
@@ -60,6 +64,10 @@
         <a class="site-nav__icon" href="[CODECADEMY_URL]" target="_blank" rel="noopener" aria-label="Codecademy profile">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 14h8"/><path d="M8 10h5"/></svg>
         </a>
+        <button class="site-nav__icon site-nav__theme-toggle" type="button" aria-label="Toggle theme" data-theme-toggle>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
       </div>
       <details class="site-nav__menu">
         <summary class="site-nav__menu-summary" aria-label="Menu"></summary>
@@ -165,5 +173,6 @@
   </footer>
 
   <script type="module" src="/SITE-1101/assets/js/nav.js" defer></script>
+  <script type="module" src="/SITE-1101/assets/js/theme.js" defer></script>
 </body>
 </html>
