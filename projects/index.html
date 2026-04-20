@@ -2,11 +2,193 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Projects — SITE 1101</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Projects — [NAME] · SITE 1101</title>
+  <meta name="description" content="Five projects built for SITE 1101 — three playable JavaScript games and two coursework write-ups. Each has a build / broke / learned page.">
+  <link rel="canonical" href="https://[USER].github.io/SITE-1101/projects/">
+
+  <meta property="og:title" content="Projects — [NAME]">
+  <meta property="og:description" content="Three playable JavaScript games and two coursework write-ups.">
+  <meta property="og:image" content="/SITE-1101/assets/img/og/projects.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://[USER].github.io/SITE-1101/projects/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#1E8A8A" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#3FB5B5" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" href="/SITE-1101/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/SITE-1101/favicon.ico">
+  <link rel="apple-touch-icon" href="/SITE-1101/apple-touch-icon.png">
+
+  <link rel="preload" as="font" href="/SITE-1101/assets/fonts/fraunces-700.woff2" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/SITE-1101/assets/css/reset.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/tokens.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/fonts.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/base.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/components/nav.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/components/footer.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/components/card.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/pages/projects.css">
 </head>
 <body>
-  <h1>Projects</h1>
-  <p>Placeholder. Content lands in later tasks.</p>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="site-nav__wordmark" href="/SITE-1101/">[NAME]</a>
+      <nav class="site-nav__links" aria-label="Primary">
+        <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
+        <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
+        <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+      </nav>
+      <div class="site-nav__icons">
+        <a class="site-nav__icon" href="https://github.com/[USER]/SITE-1101" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        </a>
+        <a class="site-nav__icon" href="[CODECADEMY_URL]" target="_blank" rel="noopener" aria-label="Codecademy profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 14h8"/><path d="M8 10h5"/></svg>
+        </a>
+      </div>
+      <details class="site-nav__menu">
+        <summary class="site-nav__menu-summary" aria-label="Menu"></summary>
+        <div class="site-nav__menu-panel">
+          <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
+          <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
+          <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="container projects">
+
+    <p class="projects__label">01 / PROJECTS</p>
+    <h1 class="projects__title">Five projects.</h1>
+    <p class="projects__intro">
+      Three playable JavaScript games (P1, P4, P5) and two coursework write-ups (P2 Hour of Code, P3 Robotics). Each has a write-up, a repo link, and an honest note on what didn't work.
+    </p>
+
+    <div class="projects__grid">
+
+      <article class="card">
+        <div class="card__cover">
+          <img src="/SITE-1101/assets/img/projects/snake/cover-placeholder.svg"
+               alt="Neon Snake cover — teal grid arcade"
+               width="600" height="400" loading="lazy" decoding="async">
+        </div>
+        <p class="card__number">01 / 05</p>
+        <h3 class="card__title"><a href="/SITE-1101/projects/snake/">Neon Snake</a></h3>
+        <p class="card__desc">Grid-tick arcade in vanilla canvas. Fixed-timestep loop, pure-reducer state, mobile D-pad.</p>
+        <div class="card__tags">
+          <span class="card__tag">Canvas</span>
+          <span class="card__tag">Game</span>
+          <span class="card__tag">Arcade</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__cover">
+          <img src="/SITE-1101/assets/img/projects/hour-of-code/cover-placeholder.svg"
+               alt="Hour of Code cover"
+               width="600" height="400" loading="lazy" decoding="async">
+        </div>
+        <p class="card__number">02 / 05</p>
+        <h3 class="card__title"><a href="/SITE-1101/projects/hour-of-code/">Hour of Code</a></h3>
+        <p class="card__desc">Coursework — [STUDENT FILLS pitch in ~20 words once Hour of Code artifact details are in].</p>
+        <div class="card__tags">
+          <span class="card__tag">Coursework</span>
+          <span class="card__tag">[STACK]</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__cover">
+          <img src="/SITE-1101/assets/img/projects/robotics/cover-placeholder.svg"
+               alt="Robotics cover"
+               width="600" height="400" loading="lazy" decoding="async">
+        </div>
+        <p class="card__number">03 / 05</p>
+        <h3 class="card__title"><a href="/SITE-1101/projects/robotics/">Robotics</a></h3>
+        <p class="card__desc">Coursework — [STUDENT FILLS once Robotics artifact details are in. If skipped, replace card with alternate coursework].</p>
+        <div class="card__tags">
+          <span class="card__tag">Coursework</span>
+          <span class="card__tag">[STACK]</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__cover">
+          <img src="/SITE-1101/assets/img/projects/2048/cover-placeholder.svg"
+               alt="2048 Origami cover — warm ochre tiles"
+               width="600" height="400" loading="lazy" decoding="async">
+        </div>
+        <p class="card__number">04 / 05</p>
+        <h3 class="card__title"><a href="/SITE-1101/projects/2048/">2048 Origami</a></h3>
+        <p class="card__desc">Tile puzzle rendered in DOM + CSS Grid — proves the state reducer is render-independent.</p>
+        <div class="card__tags">
+          <span class="card__tag">DOM</span>
+          <span class="card__tag">Puzzle</span>
+          <span class="card__tag">Swipe</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__cover">
+          <img src="/SITE-1101/assets/img/projects/flow-field/cover-placeholder.svg"
+               alt="Flow Field cover — lavender particles drifting"
+               width="600" height="400" loading="lazy" decoding="async">
+        </div>
+        <p class="card__number">05 / 05</p>
+        <h3 class="card__title"><a href="/SITE-1101/projects/flow-field/">Flow Field</a></h3>
+        <p class="card__desc">Generative kinetic art — 6,000 particles advect through a sine-wave flow field.</p>
+        <div class="card__tags">
+          <span class="card__tag">Canvas</span>
+          <span class="card__tag">Generative</span>
+          <span class="card__tag">Art</span>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__col">
+        <p class="site-footer__wordmark">[NAME]</p>
+        <p class="site-footer__tagline">First-year [PROGRAM] at [UNIVERSITY]. Small things, shipped.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>Site</h2>
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="/SITE-1101/">Home</a>
+          <a href="/SITE-1101/about/">About</a>
+          <a href="/SITE-1101/projects/">Projects</a>
+        </nav>
+      </div>
+      <div class="site-footer__col">
+        <h2>Profiles</h2>
+        <div class="site-footer__icons">
+          <a href="https://github.com/[USER]/SITE-1101" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          </a>
+          <a href="[CODECADEMY_URL]" target="_blank" rel="noopener" aria-label="Codecademy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 14h8"/><path d="M8 10h5"/></svg>
+          </a>
+        </div>
+        <p class="site-footer__stamp">Last pushed: [YYYY-MM-DD]</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>Colophon</h2>
+        <p class="site-footer__colophon">Set in Fraunces and Inter. Code in JetBrains Mono. Built from scratch in HTML, CSS, and vanilla JavaScript. Hosted on GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/SITE-1101/assets/js/nav.js" defer></script>
 </body>
 </html>
