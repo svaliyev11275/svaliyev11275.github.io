@@ -103,6 +103,26 @@
     hi2 = { ...hi2, snake: [{ x: hi2.cols - 1, y: 5 }] };
     const hi2After = update(hi2, { type: "tick" });
     eq(hi2After.hiscore, 100, "hiscore preserved when score < hiscore");
+
+    // ---- pause toggles ----
+    const p0 = { ...initial(CONFIG), status: "playing" };
+    const p1 = update(p0, { type: "pause" });
+    eq(p1.status, "paused", "pause: playing → paused");
+    const p2 = update(p1, { type: "pause" });
+    eq(p2.status, "playing", "pause: paused → playing (toggle)");
+
+    // ---- pause is no-op when status=over ----
+    const overState = { ...initial(CONFIG), status: "over" };
+    const overP = update(overState, { type: "pause" });
+    eq(overP.status, "over", "pause is no-op when over");
+
+    // ---- reset preserves hiscore ----
+    const r0 = { ...initial(CONFIG), status: "over", score: 70, hiscore: 70, snake: [{ x: 0, y: 0 }] };
+    const r1 = update(r0, { type: "reset" });
+    eq(r1.status, "idle", "reset → status=idle");
+    eq(r1.score, 0, "reset → score=0");
+    eq(r1.hiscore, 70, "reset preserves hiscore");
+    eq(r1.snake.length, 3, "reset → snake length=3");
   </script>
 </body>
 </html>

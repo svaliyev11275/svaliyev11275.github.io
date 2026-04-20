@@ -67,6 +67,25 @@ export function update(state, action) {
       return { ...state, status: "playing" };
     }
 
+    case "pause": {
+      if (state.status === "playing") return { ...state, status: "paused" };
+      if (state.status === "paused")  return { ...state, status: "playing" };
+      return state;
+    }
+
+    case "reset": {
+      const fresh = initial({
+        cols:           state.cols,
+        rows:           state.rows,
+        scorePerPellet: state._scorePerPellet,
+        pelletsPerStep: state._pelletsPerStep,
+        tickHzStart:    state._tickHzStart,
+        tickHzMax:      state._tickHzMax,
+        tickHzStep:     state._tickHzStep,
+      });
+      return { ...fresh, hiscore: state.hiscore };
+    }
+
     case "tick": {
       if (state.status !== "playing") return state;
       const dir = state.pendingDir || state.dir;
