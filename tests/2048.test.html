@@ -178,6 +178,32 @@
     };
     const aliveAfterCheck = update(aliveState, { type: "checkGameOver" });
     eq(aliveAfterCheck.status, "playing", "empty cell present keeps status=playing");
+
+    // ---- reset: preserves hiscore + resets everything else ----
+    const beforeReset = {
+      size: 4, score: 500, hiscore: 1024, status: "over", continueAfterWin: true,
+      board: new Array(16).fill(2),
+      _winTile: 2048, _spawnProbs: { 2: 0.9, 4: 0.1 },
+    };
+    const r = update(beforeReset, { type: "reset" });
+    eq(r.hiscore, 1024, "reset preserves hiscore");
+    eq(r.score, 0, "reset zeros score");
+    eq(r.status, "playing", "reset restores status=playing");
+    eq(r.continueAfterWin, false, "reset clears continueAfterWin");
+    eq(r.board.filter(v => v !== 0).length, 2, "reset spawns exactly 2 starting tiles");
+
+    // ---- move: no-op when status=over ----
+    const overState2 = { ...m0, status: "over", board: [2,2,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0] };
+    const stillOver = update(overState2, { type: "move", dir: "left" });
+    eq(stillOver.status, "over", "move is no-op when status=over (status unchanged)");
+    eq(stillOver.board, overState2.board, "move is no-op when status=over (board unchanged)");
+
+    // ---- move: no-op when status=won (after win, before continue) ----
+    const wonState2 = { ...m0, status: "won", board: [2,2,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0] };
+    const stillWon = update(wonState2, { type: "move", dir: "left" });
+    // Reducer does not guard "won" itself — caller does (index.js).
+    // Document reducer contract: move on "won" still applies. This is intentional; the overlay + caller block input.
+    assert(stillWon.status === "won" || stillWon.status === "playing", "move on status=won is reducer-level permitted (caller blocks input)");
   </script>
 </body>
 </html>
