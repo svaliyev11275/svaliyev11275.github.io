@@ -6,6 +6,7 @@ import { createInput }    from "../shared/input.js";
 import { initial, update } from "./state.js";
 import { createRenderer } from "./render.js";
 import { CONFIG }         from "./config.js";
+import { SFX }            from "./sfx.js";
 
 const canvas    = document.getElementById("game");
 const scoreEl   = document.getElementById("score");
@@ -67,14 +68,22 @@ const loop = createLoop({
       tickAcc += dt;
       while (tickAcc >= SECONDS_PER_TICK()) {
         const before = state.status;
+        const beforeScore = state.score;
         state = update(state, { type: "tick" });
         tickAcc -= SECONDS_PER_TICK();
+
+        if (state.score > beforeScore) {
+          SFX.pellet();
+        }
 
         if (before === "playing" && state.status === "over") {
           if (state.hiscore > stored) {
             localStorage.setItem(CONFIG.storageKey, String(state.hiscore));
           }
           announce(`Game over. Score ${state.score}. Best ${state.hiscore}.`);
+          SFX.over();
+          canvas.classList.add("is-shaking");
+          setTimeout(() => canvas.classList.remove("is-shaking"), 200);
         }
 
         if (state.score > 0 && state.score % 50 === 0 && state.score !== lastAnnounced) {

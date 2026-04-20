@@ -212,3 +212,21 @@
 .page-snake { --accent: var(--accent-snake); }
 .page-2048  { --accent: var(--accent-2048); }
 .page-flow  { --accent: var(--accent-flow); }
+
+/* ---------- Game-over screen shake ---------- */
+
+@keyframes pd-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate( 3px, -2px); }
+  60% { transform: translate(-2px, 3px); }
+  80% { transform: translate( 2px, -3px); }
+}
+
+.pd__canvas.is-shaking {
+  animation: pd-shake 120ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd__canvas.is-shaking { animation: none; }
+}
