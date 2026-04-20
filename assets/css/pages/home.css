@@ -18,12 +18,16 @@
 }
 
 .home-featured__header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
   margin-bottom: var(--s-6);
-  gap: var(--s-4);
-  flex-wrap: wrap;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.home-featured__intro {
+  color: var(--ink-muted);
+  max-width: 52ch;
+  margin-top: var(--s-3);
 }
 
 .home-featured__grid {
@@ -32,7 +36,67 @@
   gap: var(--s-5);
 }
 
+/* Staggered reveal — each card fades in fractionally after the previous */
+.home-featured__grid [data-reveal]:nth-child(1) { transition-delay: 0ms; }
+.home-featured__grid [data-reveal]:nth-child(2) { transition-delay: 80ms; }
+.home-featured__grid [data-reveal]:nth-child(3) { transition-delay: 160ms; }
+
+.home-featured__foot {
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  align-items: stretch;
+}
+
+.home-featured__count {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
 .home-featured__more {
-  margin-top: var(--s-6);
-  text-align: right;
+  text-align: center;
+}
+
+.home-featured__more .btn-link {
+  justify-content: center;
+  padding-block: var(--s-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.home-featured__more .btn-link:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .home-featured__foot {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .home-featured__more {
+    text-align: right;
+  }
+
+  .home-featured__more .btn-link {
+    border: 0;
+    padding-block: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  .home-featured__more .btn-link:hover {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
 }
