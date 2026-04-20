@@ -30,10 +30,11 @@ let rafId = 0;
 
 function frame(now) {
   if (!running) return;
+  // Schedule next frame FIRST so one bad frame doesn't kill the animation.
+  rafId = requestAnimationFrame(frame);
   t = now * 0.001;
   advect(particles, renderer.width, renderer.height, t, CONFIG);
   renderer.drawFrame(particles, t);
-  rafId = requestAnimationFrame(frame);
 }
 
 function start() {
