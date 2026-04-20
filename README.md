@@ -69,14 +69,16 @@ Deployed to GitHub Pages on every push to `main`.
 
 ## Pages
 
-- **Home** — hero, short positioning statement, three featured projects.
-- **About** — program, stack, activities, personal.
-- **Projects** — five-card grid leading to per-project detail pages.
-- **P1 Neon Snake** — grid-tick arcade in vanilla canvas, fixed-timestep loop.
-- **P2 Hour of Code** — coursework write-up.
-- **P3 Robotics** — coursework write-up.
-- **P4 2048 Origami** — tile puzzle rendered in DOM + CSS Grid.
-- **P5 Flow Field** — generative art after @yuruyurau, 6,000 particles in a sine-wave flow field.
+- **Home** (`/`) — hero, short positioning statement, three featured projects.
+- **About** (`/about/`) — academic, technical, personal (three-dimensions framework).
+- **Projects** (`/projects/`) — five-card grid.
+- **P1 Neon Snake** (`/projects/snake/`) — playable grid-tick arcade in vanilla canvas, fixed-timestep loop, pure-reducer state, mobile D-pad, oscillator SFX, reduced-motion safe.
+- **P2 Hour of Code** (`/projects/hour-of-code/`) — coursework write-up. Replace `[STUDENT TO FILL]` pills with real content.
+- **P3 Robotics** (`/projects/robotics/`) — coursework write-up (optional per brief — replace with alternate coursework if not completed).
+- **P4 2048 Origami** (`/projects/2048/`) — playable tile puzzle rendered in DOM + CSS Grid, swipe + keyboard input, `moveLeft + rotate` reducer.
+- **P5 Flow Field** (`/projects/flow-field/`) — generative art, 6,000 particles in a sine/cos flow field, Canvas additive blend, `Float32Array` particle pool.
+
+All games persist high scores (where applicable) to `localStorage` under game-namespaced keys (`snake:hiscore`, `2048:hiscore`).
 
 ## Accessibility
 
@@ -103,6 +105,82 @@ Image pipeline: `<picture>` with AVIF → WebP → JPG fallback, explicit `width
 ## AI chat log
 
 The complete raw conversation with the AI agent used to build this site is at `docs/ai-chat-log.md`. Required by SITE 1101 Project 04 rubric — includes every request, every response, every dead end.
+
+## Pre-deploy checklist
+
+Before pushing to `main` for the final graded deploy, verify each:
+
+### Student-fill placeholders
+
+Global find/replace across the repo, in this order:
+
+1. `[USER]` → your GitHub username (appears in ~60 places).
+2. `[NAME]` → your full name.
+3. `[PROGRAM]` → your degree/program.
+4. `[UNIVERSITY]` → your school name.
+5. `[CITY]` → your home city.
+6. `[CODECADEMY_URL]` → full URL of your Codecademy profile.
+7. `[YYYY-MM-DD]` → last-pushed stamp in each footer (8 files).
+8. About-page bio blocks (`[OTHER COURSES]`, `[TOPICS]`, `[CLUBS / VOLUNTEERING / SIDE-PROJECTS]`, `[LANGUAGE / FRAMEWORK / LIBRARY]`, `[BOOK / COURSE / DOC]`, `[ONE PARAGRAPH ...]`).
+9. `[STUDENT TO FILL]` pills on each project detail page (Snake, Hour of Code, Robotics, 2048, Flow Field) — 2-6 pills per page.
+10. Hour of Code specifics: `[HOUR OF CODE PROJECT TITLE]`, `[ONE-SENTENCE PITCH]`, `[DATE]`, `[STACK]`, `[HOUR_OF_CODE_LINK]`.
+11. Robotics specifics: `[ROBOTICS PROJECT TITLE]`, `[ROBOTICS PLATFORM / KIT]`, `[ROBOTICS_PROJECT_LINK]`.
+
+### Binary assets
+
+- [ ] `favicon.ico` at repo root (generate from `favicon.svg` via realfavicongenerator.net or ImageMagick).
+- [ ] `apple-touch-icon.png` (180×180) at repo root.
+- [ ] Four WOFF2 files in `assets/fonts/`: `fraunces-700.woff2`, `inter-400.woff2`, `inter-500.woff2`, `jetbrains-mono-400.woff2` (Latin subset, from `gwfh.mranftl.com`).
+
+### Images
+
+- [ ] Replace `assets/img/profile/placeholder.svg` with your real portrait (square preferred).
+- [ ] Replace each `cover-placeholder.svg` under `assets/img/projects/<slug>/` with a real screenshot.
+
+### Design reference
+
+- [ ] Place `docs/design-reference.png`. Delete `docs/design-reference.md`.
+
+### AI chat log
+
+- [ ] Paste the full raw Claude Code / Cursor transcript into `docs/ai-chat-log.md`, replacing the `[PASTE THE ENTIRE RAW CONVERSATION ...]` placeholder. Missing or summarized log is **-25 points** per rubric. Do not redact.
+
+### Repository + hosting
+
+- [ ] Repo public on GitHub.
+- [ ] Settings → Pages → Source: Deploy from a branch → Branch: `main` → `/ (root)`.
+- [ ] Hard-refresh `https://<user>.github.io/SITE-1101/` after ~60 seconds; Home loads.
+- [ ] Walk all 8 URLs: Home, About, Projects, Snake, Hour of Code, Robotics, 2048, Flow Field.
+- [ ] DevTools Network tab on every page: zero 404 responses.
+- [ ] DevTools Console: zero errors.
+
+### Lighthouse mobile
+
+| URL | Perf | A11y | BP | SEO |
+|-----|-----:|-----:|---:|---:|
+| `/` | ≥ 90 | ≥ 95 | ≥ 95 | ≥ 95 |
+| `/about/` | ≥ 90 | ≥ 95 | ≥ 95 | ≥ 95 |
+| `/projects/` | ≥ 90 | ≥ 95 | ≥ 95 | ≥ 95 |
+| `/projects/snake/` | ≥ 85 | ≥ 95 | ≥ 95 | ≥ 95 |
+| `/projects/2048/` | ≥ 85 | ≥ 95 | ≥ 95 | ≥ 95 |
+| `/projects/flow-field/` | ≥ 85 | ≥ 95 | ≥ 90 | ≥ 95 |
+
+### Responsive
+
+Test each page at iPhone SE 375×667, iPad 768×1024, 1440p desktop. Zero horizontal scroll. Text readable at 200% text zoom.
+
+### Commit discipline
+
+- [ ] `git log --oneline | wc -l` ≥ 30 (Plans 1 + 2 + 3 produce ~44 total).
+- [ ] All commits use Conventional Commit format.
+- [ ] Tag the final commit `v1.0-submission`, push tags.
+
+### Final submission artifacts (per rubric)
+
+1. Live URL — `https://<user>.github.io/SITE-1101/`
+2. Repo URL — `https://github.com/<user>/SITE-1101`
+3. AI chat log URL — raw link to `docs/ai-chat-log.md` on GitHub
+4. Design reference — link to `docs/design-reference.png` on GitHub
 
 ## Credits
 
