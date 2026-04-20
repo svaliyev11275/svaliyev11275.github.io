@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>2048 state tests</title></head>
+<body>
+  <h1>2048 state tests — open DevTools console</h1>
+  <script type="module">
+    import { assert, eq } from "./_assert.js";
+    import { initial, update, moveLeft, rotateCW } from "../assets/js/game/2048/state.js";
+    import { CONFIG } from "../assets/js/game/2048/config.js";
+
+    const s0 = initial(CONFIG);
+    eq(s0.board.length, 16, "board is flat 16-cell array");
+    const nonZero = s0.board.filter(v => v !== 0).length;
+    eq(nonZero, CONFIG.startTiles, `initial has ${CONFIG.startTiles} tiles spawned`);
+    eq(s0.score, 0, "initial score = 0");
+    eq(s0.status, "playing", "initial status = playing");
+    assert(s0.board.every(v => v === 0 || v === 2 || v === 4), "all spawned tiles are 2 or 4");
+  </script>
+</body>
+</html>
