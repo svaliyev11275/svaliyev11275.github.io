@@ -1,5 +1,5 @@
 /* flow-field/index.js — wire rAF loop, pointer events, burst queue, keyboard.
-   No setInterval — resizes trigger re-seed via renderer's onResize callback. */
+   Resizes trigger re-seed via renderer's onResize callback — no polling. */
 
 import { CONFIG }                      from "./config.js";
 import { seed, advect }                from "./particles.js";
