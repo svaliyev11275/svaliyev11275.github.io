@@ -84,8 +84,50 @@ export function moveLeft(board, size) {
   return { board: nextBoard, scoreGained: totalScore, changed };
 }
 
+const ROTATIONS_BEFORE = { left: 0, up: 3, right: 2, down: 1 };
+const ROTATIONS_AFTER  = { left: 0, up: 1, right: 2, down: 3 };
+
+function rotateN(board, size, n) {
+  let b = board;
+  for (let i = 0; i < n; i++) b = rotateCW(b, size);
+  return b;
+}
+
 export function update(state, action) {
   switch (action.type) {
+    case "move": {
+      if (state.status === "over") return state;
+      const dir = action.dir;
+      if (!(dir in ROTATIONS_BEFORE)) return state;
+
+      const pre = rotateN(state.board, state.size, ROTATIONS_BEFORE[dir]);
+      const { board: after, scoreGained, changed } = moveLeft(pre, state.size);
+      if (!changed) return state;
+
+      const rolledBack = rotateN(after, state.size, ROTATIONS_AFTER[dir]);
+      const withSpawn = spawnTile(rolledBack, state._spawnProbs);
+
+      let next = {
+        ...state,
+        board: withSpawn,
+        score: state.score + scoreGained,
+      };
+
+      if (next.score > next.hiscore) next.hiscore = next.score;
+
+      return next;
+    }
+
+    case "reset": {
+      const fresh = initial({
+        size:       state.size,
+        startTiles: 2,
+        spawnProbs: state._spawnProbs,
+        winTile:    state._winTile,
+      });
+      return { ...fresh, hiscore: state.hiscore };
+    }
+
     default:
       return state;
   }

@@ -76,6 +76,63 @@
     ];
     const r4 = moveLeft(board4, 4);
     eq(r4.board.slice(0, 4), [4, 4, 0, 0], "moveLeft: [2,0,2,4] to [4,4,0,0]");
+
+    // ---- move left: basic ----
+    const m0 = {
+      size: 4, score: 0, hiscore: 0, status: "playing", continueAfterWin: false,
+      board: [
+        0, 2, 0, 2,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+      ],
+      _winTile: 2048, _spawnProbs: { 2: 0.9, 4: 0.1 },
+    };
+    const m1 = update(m0, { type: "move", dir: "left" });
+    eq(m1.board[0], 4, "move left: top-left cell has merged tile 4");
+    eq(m1.score, 4, "move left: score = 4");
+
+    // ---- move right ----
+    const m2 = { ...m0, board: [
+      2, 0, 2, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+    ] };
+    const m3 = update(m2, { type: "move", dir: "right" });
+    eq(m3.board[3], 4, "move right: top-right cell has merged tile 4");
+
+    // ---- move up ----
+    const m4 = { ...m0, board: [
+      2, 0, 0, 0,
+      2, 0, 0, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+    ] };
+    const m5 = update(m4, { type: "move", dir: "up" });
+    eq(m5.board[0], 4, "move up: top-left cell has merged tile 4");
+
+    // ---- move down ----
+    const m6 = { ...m0, board: [
+      2, 0, 0, 0,
+      2, 0, 0, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+    ] };
+    const m7 = update(m6, { type: "move", dir: "down" });
+    eq(m7.board[12], 4, "move down: bottom-left cell has merged tile 4");
+
+    // ---- move with no change = no spawn ----
+    const m8 = { ...m0, board: [
+      2, 4, 8, 16,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+    ] };
+    const before = m8.board.filter(v => v !== 0).length;
+    const m9 = update(m8, { type: "move", dir: "left" });
+    const after = m9.board.filter(v => v !== 0).length;
+    eq(after, before, "move with no change doesn't spawn");
   </script>
 </body>
 </html>
