@@ -1,0 +1,44 @@
+/* pages/flow-field.css — Flow Field detail page styles */
+
+.flow-canvas {
+  display: block;
+  width: min(100%, 720px);
+  aspect-ratio: 1 / 1;
+  background: #0B0C14;
+  border-radius: var(--radius-md);
+  touch-action: none;
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  transition: outline-color var(--dur-sm) var(--ease-out);
+}
+
+.flow-canvas:focus-visible {
+  outline-color: var(--focus);
+}
+
+.flow-hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--ls-mono);
+  text-transform: lowercase;
+  color: var(--ink-subtle);
+  margin-block: var(--s-3);
+  max-width: 720px;
+  text-align: center;
+}
+
+.flow-hint kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.85em;
+  color: var(--ink-muted);
+  background: var(--bg-elevated);
+}
