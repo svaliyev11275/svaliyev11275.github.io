@@ -1,0 +1,80 @@
+/* pages/about.css — Three Dimensions framework layout */
+
+.about {
+  padding-block: var(--s-section);
+}
+
+.about__label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: var(--s-3);
+}
+
+.about__lede {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  max-width: 28ch;
+  margin-bottom: var(--s-section);
+}
+
+.about__dim {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+  padding-block: var(--s-6);
+  border-top: 1px solid var(--rule);
+}
+
+.about__dim h2 {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  font-weight: 400;
+}
+
+.about__dim p {
+  color: var(--ink-muted);
+  max-width: 60ch;
+}
+
+@media (min-width: 768px) {
+  .about__dim {
+    grid-template-columns: 200px 1fr;
+    gap: var(--s-6);
+  }
+}
+
+.about__links {
+  margin-top: var(--s-section);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--rule);
+}
+
+.about__links h2 {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: var(--s-4);
+  font-weight: 400;
+}
+
+.about__links ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.about__links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
