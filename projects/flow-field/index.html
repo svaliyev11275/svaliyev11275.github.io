@@ -80,7 +80,7 @@
 
     <p class="pd__label">05 / PROJECT · FLOW FIELD</p>
     <h1 class="pd__title">Flow Field.</h1>
-    <p class="pd__pitch">6,000 particles drifting through a sine-wave flow field. Generative, not a game.</p>
+    <p class="pd__pitch">Drag to pull 6,000 particles through a sine-wave flow field. Click to burst. Generative, interactive, vanilla canvas.</p>
 
     <p class="pd__meta">
       <span>DATE <strong>2026-04</strong></span>
@@ -89,9 +89,19 @@
     </p>
 
     <section class="pd__game">
-      <canvas id="flow"
-              class="flow-canvas"
-              aria-label="Flow field generative art canvas"></canvas>
+      <canvas id="flow" class="flow-canvas" tabindex="0"
+              aria-label="Flow Field — drag to pull particles, click to burst, space to pause">
+      </canvas>
+
+      <p class="flow-hint">
+        <span>drag to pull</span>
+        <span aria-hidden="true">·</span>
+        <span>click to burst</span>
+        <span aria-hidden="true">·</span>
+        <span><kbd>space</kbd> pause</span>
+        <span aria-hidden="true">·</span>
+        <span><kbd>r</kbd> reset</span>
+      </p>
 
       <div class="pd__action-row">
         <button class="btn btn-secondary" id="pause-btn">Pause</button>
@@ -100,23 +110,25 @@
 
       <details class="pd__how">
         <summary>About this piece</summary>
-        <p>Every pixel is a function of time <code>t</code> and its own grid position <code>(x, y)</code>. At each particle, the local angle is <code>sin(x·k) · cos(y·k + t·s)</code>; the particle advects along that vector, wrapping at edges. No Perlin noise library — the sin/cos combo is enough aesthetic for a portfolio sketch. Aesthetic after <a href="https://x.com/yuruyurau" target="_blank" rel="noopener">@yuruyurau</a> on X and the tsubuyaki-processing community.</p>
+        <p>Every particle obeys three forces each tick: (1) the base flow field, <code>sin(x·k)·cos(y·k + t·s)</code>; (2) a magnet pulling toward the cursor if you're hovering; (3) a stack of decaying burst impulses from your clicks. Particle color is HSL, keyed to the particle's own velocity — fast ones burn warm, slow ones stay cool. No noise library, no physics engine; ~180 lines of vanilla JS. Aesthetic after <a href="https://x.com/yuruyurau" target="_blank" rel="noopener">@yuruyurau</a> on X.</p>
       </details>
     </section>
 
     <section class="pd__section">
       <h2>02 / Lead</h2>
-      <p>A generative kinetic art piece built with nothing but <code>requestAnimationFrame</code>, <code>Math.sin</code>, <code>Math.cos</code>, and a typed array of 24,000 floats. The point of this one is aesthetic, not a game — the particle field drifts, trails fade, colors sweep slowly through the hue wheel. It's the Canvas counterpart to the DOM renderer used in 2048: same repo, same architecture guardrails, different output surface.</p>
+      <p>A generative kinetic art piece built with nothing but <code>requestAnimationFrame</code>, <code>Math.sin</code>, <code>Math.cos</code>, a typed array of 24,000 floats, and your cursor. The earlier version drifted on its own; this one responds — particles accumulate velocity, drag toward wherever you point, and burst outward when you click. Still no Perlin noise, no physics library, no framework. ~180 lines of vanilla JS, the same architecture skeleton that runs Snake and 2048 on this site.</p>
     </section>
 
     <section class="pd__section">
       <h2>03 / What I built</h2>
       <ul>
-        <li>A <code>Float32Array</code> of 6,000 particles (× 4 floats each: x, y, vx, vy) for zero GC pressure in the render loop.</li>
-        <li>A sine/cos flow field — no Perlin noise library — that's aesthetically close enough for a portfolio piece.</li>
-        <li>Additive blending via <code>globalCompositeOperation = "lighter"</code> for the characteristic glow overlap.</li>
-        <li>A trail effect by fading the previous frame instead of clearing — one semi-transparent <code>fillRect</code> per frame.</li>
-        <li>Mobile-safe particle cap (2,000 on low-CPU devices via <code>navigator.hardwareConcurrency</code>) and <code>prefers-reduced-motion</code> handling (drops to 800).</li>
+        <li>A <code>Float32Array</code> pool of 6,000 particles with real velocity accumulation — each tick sums the base field, a magnet force toward cursor, and any active burst impulses, then damps velocity at 0.90 per frame.</li>
+        <li>Cursor as magnet: 1/r² pull clamped at an 8&nbsp;px minimum distance to avoid singularities.</li>
+        <li>Click-burst queue — each click pushes an outward impulse that decays at 0.94 per frame; overlapping clicks stack into layered pressure waves.</li>
+        <li>Velocity-reactive HSL palette — fast particles burn warm, slow stay cool. 16 pre-built quantized color buckets, so per-particle color doesn't mean 6,000 <code>fillStyle</code> string allocs per frame.</li>
+        <li>Unified Pointer Events API for mouse / touch / pen — hover-activate on desktop, hold-activate on touch.</li>
+        <li>Expanding burst rings + subtle cursor ring give visual confirmation that input registered.</li>
+        <li>Mobile particle cap (2,000) + <code>prefers-reduced-motion</code> handling (800, minimal trail) preserved from the original.</li>
       </ul>
     </section>
 
