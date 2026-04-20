@@ -1,6 +1,7 @@
-/* 2048/render.js — DOM/CSS Grid renderer. No game logic.
-   Tiles are absolutely-positioned divs. Position via % offsets.
-   Clear using replaceChildren() — no innerHTML, no XSS surface. */
+/* 2048/render.js — DOM renderer. Tiles are absolutely positioned via percent
+   offsets inside #tiles (the static cell grid behind it uses CSS Grid, but
+   that's in p2048.css). Clear via replaceChildren() — no innerHTML, no XSS
+   surface. No game logic in here. */
 
 export function createRenderer(tilesContainer, overlayEl, overlayTitleEl, overlayBtnEl, overlaySubEl, config) {
   const size = config.size;

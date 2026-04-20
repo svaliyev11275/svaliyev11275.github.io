@@ -84,6 +84,9 @@ export function moveLeft(board, size) {
   return { board: nextBoard, scoreGained: totalScore, changed };
 }
 
+// Rotate trick: rotate board so the requested direction becomes "left",
+// call moveLeft, then rotate back. Avoids writing four near-identical move
+// functions. Rotations are CW; left=0, down=1, right=2, up=3.
 const ROTATIONS_BEFORE = { left: 0, up: 3, right: 2, down: 1 };
 const ROTATIONS_AFTER  = { left: 0, up: 1, right: 2, down: 3 };
 
