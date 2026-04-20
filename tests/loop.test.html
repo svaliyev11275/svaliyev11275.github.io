@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>loop.js tests</title></head>
+<body>
+  <h1>loop.js tests — open DevTools console</h1>
+  <script type="module">
+    import { assert, eq } from "./_assert.js";
+    import { createLoop } from "../assets/js/game/shared/loop.js";
+
+    const loop = createLoop({ update: () => {}, render: () => {}, tickHz: 60 });
+    assert(typeof loop.start === "function", "createLoop returns .start()");
+    assert(typeof loop.stop === "function",  "createLoop returns .stop()");
+    assert(typeof loop.toggle === "function", "createLoop returns .toggle()");
+
+    let updateCount = 0;
+    const l2 = createLoop({
+      update: () => { updateCount++; },
+      render: () => {},
+      tickHz: 60,
+    });
+    l2.start();
+    await new Promise(r => setTimeout(r, 220));
+    l2.stop();
+    assert(updateCount >= 10 && updateCount <= 16, `update called ~12 times in 220ms (got ${updateCount})`);
+
+    let count = 0;
+    const l3 = createLoop({
+      update: () => { count++; },
+      render: () => {},
+      tickHz: 60,
+    });
+    l3.start();
+    await new Promise(r => setTimeout(r, 50));
+    l3.stop();
+    const countAtStop = count;
+    await new Promise(r => setTimeout(r, 100));
+    eq(count, countAtStop, "no updates after stop()");
+
+    let alphas = [];
+    const l4 = createLoop({
+      update: () => {},
+      render: (a) => { alphas.push(a); },
+      tickHz: 60,
+    });
+    l4.start();
+    await new Promise(r => setTimeout(r, 100));
+    l4.stop();
+    assert(alphas.length > 0, "render called at least once");
+    assert(alphas.every(a => a >= 0 && a < 1), "all alpha values in [0,1)");
+  </script>
+</body>
+</html>
