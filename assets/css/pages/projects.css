@@ -4,29 +4,106 @@
   padding-block: var(--s-section);
 }
 
-.projects__label {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: var(--ls-mono);
-  text-transform: uppercase;
-  color: var(--ink-subtle);
-  margin-bottom: var(--s-3);
+.projects__header {
+  margin-bottom: var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
 }
 
 .projects__title {
   font-family: var(--font-display);
   font-size: var(--step-4);
-  margin-bottom: var(--s-4);
 }
 
 .projects__intro {
   color: var(--ink-muted);
   max-width: 60ch;
-  margin-bottom: var(--s-7);
+  margin-top: var(--s-3);
 }
 
 .projects__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: var(--s-5);
+}
+
+/* Staggered reveal — cards fade in sequentially */
+.projects__grid [data-reveal]:nth-child(1) { transition-delay:   0ms; }
+.projects__grid [data-reveal]:nth-child(2) { transition-delay:  60ms; }
+.projects__grid [data-reveal]:nth-child(3) { transition-delay: 120ms; }
+.projects__grid [data-reveal]:nth-child(4) { transition-delay: 180ms; }
+.projects__grid [data-reveal]:nth-child(5) { transition-delay: 240ms; }
+
+.projects__foot {
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  align-items: stretch;
+}
+
+.projects__count {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.projects__back {
+  text-align: center;
+}
+
+.projects__back .btn-link {
+  justify-content: center;
+  padding-block: var(--s-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.projects__back .btn-link:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .projects__foot {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .projects__back {
+    text-align: right;
+  }
+
+  .projects__back .btn-link {
+    border: 0;
+    padding-block: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  .projects__back .btn-link:hover {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+}
+
+/* Reveal base (mirrors home.css) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-lg) var(--ease-out),
+              transform var(--dur-lg) var(--ease-out);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }

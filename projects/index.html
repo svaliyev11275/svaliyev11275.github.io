@@ -66,15 +66,17 @@
 
   <main id="main" class="container projects">
 
-    <p class="projects__label">01 / PROJECTS</p>
-    <h1 class="projects__title">Five projects.</h1>
-    <p class="projects__intro">
-      Three playable JavaScript games (P1, P4, P5) and two coursework write-ups (P2 Hour of Code, P3 Robotics). Each has a write-up, a repo link, and an honest note on what didn't work.
-    </p>
+    <header class="projects__header">
+      <p class="mono-label">01 / PROJECTS</p>
+      <h1 class="projects__title">Five projects.</h1>
+      <p class="projects__intro">
+        Three playable JavaScript games (P1, P4, P5) and two coursework write-ups (P2 Hour of Code, P3 Robotics). Each has a write-up, a repo link, and an honest note on what didn't work.
+      </p>
+    </header>
 
     <div class="projects__grid">
 
-      <article class="card">
+      <article class="card" data-reveal>
         <div class="card__cover">
           <img src="/SITE-1101/assets/img/projects/snake/cover-placeholder.svg"
                alt="Neon Snake cover — teal grid arcade"
@@ -90,7 +92,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-reveal>
         <div class="card__cover">
           <img src="/SITE-1101/assets/img/projects/hour-of-code/cover-placeholder.svg"
                alt="Hour of Code cover"
@@ -105,7 +107,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-reveal>
         <div class="card__cover">
           <img src="/SITE-1101/assets/img/projects/robotics/cover-placeholder.svg"
                alt="Robotics cover"
@@ -120,7 +122,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-reveal>
         <div class="card__cover">
           <img src="/SITE-1101/assets/img/projects/2048/cover-placeholder.svg"
                alt="2048 Origami cover — warm ochre tiles"
@@ -136,7 +138,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-reveal>
         <div class="card__cover">
           <img src="/SITE-1101/assets/img/projects/flow-field/cover-placeholder.svg"
                alt="Flow Field cover — lavender particles drifting"
@@ -152,6 +154,13 @@
         </div>
       </article>
 
+    </div>
+
+    <div class="projects__foot">
+      <p class="projects__count">All 05 / 05 projects</p>
+      <p class="projects__back">
+        <a class="btn-link" href="/SITE-1101/">← Back to home</a>
+      </p>
     </div>
 
   </main>
@@ -190,5 +199,6 @@
   </footer>
 
   <script type="module" src="/SITE-1101/assets/js/nav.js" defer></script>
+  <script type="module" src="/SITE-1101/assets/js/reveal.js" defer></script>
 </body>
 </html>
