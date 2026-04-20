@@ -1,0 +1,57 @@
+/* components/button.css — primary + secondary variants. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform var(--dur-sm) var(--ease-out),
+              background var(--dur-sm) var(--ease-out),
+              color var(--dur-sm) var(--ease-out);
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  color: var(--accent-ink);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-thickness var(--dur-sm) var(--ease-out),
+              text-underline-offset var(--dur-sm) var(--ease-out);
+}
+
+.btn-link:hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+  color: var(--ink);
+}
