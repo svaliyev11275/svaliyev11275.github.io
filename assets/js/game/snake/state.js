@@ -73,7 +73,22 @@ export function update(state, action) {
       const head = state.snake[0];
       const newHead = { x: head.x + dir.x, y: head.y + dir.y };
 
-      const ate = newHead.x === state.food.x && newHead.y === state.food.y;
+      const hitWall =
+        newHead.x < 0 || newHead.x >= state.cols ||
+        newHead.y < 0 || newHead.y >= state.rows;
+
+      const ate = !hitWall && newHead.x === state.food.x && newHead.y === state.food.y;
+      const bodyToCheck = ate ? state.snake : state.snake.slice(0, -1);
+      const hitSelf = !hitWall && bodyToCheck.some(s => s.x === newHead.x && s.y === newHead.y);
+
+      if (hitWall || hitSelf) {
+        return {
+          ...state,
+          status: "over",
+          hiscore: Math.max(state.hiscore, state.score),
+        };
+      }
+
       const newSnake = ate
         ? [newHead, ...state.snake]
         : [newHead, ...state.snake.slice(0, -1)];

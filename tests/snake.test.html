@@ -77,6 +77,32 @@
     cap = { ...cap, food: { x: headCap.x + 1, y: headCap.y } };
     const capped = update(cap, { type: "tick" });
     eq(capped.tickHz, CONFIG.tickHzMax, "tickHz capped at tickHzMax");
+
+    // ---- wall collision ----
+    let wall = { ...initial(CONFIG), status: "playing" };
+    wall = { ...wall, snake: [{ x: wall.cols - 1, y: 5 }, { x: wall.cols - 2, y: 5 }] };
+    const wallAfter = update(wall, { type: "tick" });
+    eq(wallAfter.status, "over", "wall collision (right) → status=over");
+
+    // ---- self collision ----
+    let selfC = { ...initial(CONFIG), status: "playing" };
+    selfC = { ...selfC, snake: [
+      { x: 5, y: 5 }, { x: 5, y: 6 }, { x: 6, y: 6 }, { x: 6, y: 5 }, { x: 7, y: 5 }
+    ], dir: { x: 0, y: 1 } };
+    const selfAfter = update(selfC, { type: "tick" });
+    eq(selfAfter.status, "over", "self collision → status=over");
+
+    // ---- hiscore promoted on game over ----
+    let hiTest = { ...initial(CONFIG), status: "playing", score: 50, hiscore: 30 };
+    hiTest = { ...hiTest, snake: [{ x: hiTest.cols - 1, y: 5 }] };
+    const hiAfter = update(hiTest, { type: "tick" });
+    eq(hiAfter.hiscore, 50, "hiscore promoted to score on game over");
+
+    // ---- hiscore preserved when score < hiscore ----
+    let hi2 = { ...initial(CONFIG), status: "playing", score: 10, hiscore: 100 };
+    hi2 = { ...hi2, snake: [{ x: hi2.cols - 1, y: 5 }] };
+    const hi2After = update(hi2, { type: "tick" });
+    eq(hi2After.hiscore, 100, "hiscore preserved when score < hiscore");
   </script>
 </body>
 </html>
