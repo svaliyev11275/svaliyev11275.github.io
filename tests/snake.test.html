@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>snake state tests</title></head>
+<body>
+  <h1>snake state tests — open DevTools console</h1>
+  <script type="module">
+    import { assert, eq } from "./_assert.js";
+    import { initial, update } from "../assets/js/game/snake/state.js";
+    import { CONFIG } from "../assets/js/game/snake/config.js";
+
+    // ---- initial(CONFIG) ----
+    const s0 = initial(CONFIG);
+    eq(s0.cols, 20, "initial cols = 20");
+    eq(s0.rows, 20, "initial rows = 20");
+    eq(s0.snake.length, 3, "initial snake length = 3");
+    eq(s0.dir, { x: 1, y: 0 }, "initial dir = right");
+    eq(s0.score, 0, "initial score = 0");
+    eq(s0.status, "idle", "initial status = idle");
+    assert(s0.food && Number.isInteger(s0.food.x) && Number.isInteger(s0.food.y), "initial food has integer x,y");
+
+    // ---- turn ----
+    const s1 = update(s0, { type: "turn", dir: "up" });
+    eq(s1.pendingDir, { x: 0, y: -1 }, "turn up sets pendingDir.y = -1");
+
+    // Turn left requires non-horizontal current dir — dir=up allows left
+    const s2 = update({ ...s0, dir: { x: 0, y: -1 } }, { type: "turn", dir: "left" });
+    eq(s2.pendingDir, { x: -1, y: 0 }, "turn left sets pendingDir.x = -1");
+
+    // 180° reversal rejected — current dir is right, can't turn left immediately
+    const s3 = update({ ...s0, dir: { x: 1, y: 0 } }, { type: "turn", dir: "left" });
+    assert(!s3.pendingDir || s3.pendingDir.x !== -1, "180° reversal (right→left) ignored");
+
+    // ---- start ----
+    const s4 = update(s0, { type: "start" });
+    eq(s4.status, "playing", "start transitions idle → playing");
+  </script>
+</body>
+</html>
