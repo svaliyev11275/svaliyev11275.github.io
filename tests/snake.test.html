@@ -53,6 +53,30 @@
     const idleState = { ...initial(CONFIG), status: "idle" };
     const idleAfter = update(idleState, { type: "tick" });
     eq(idleAfter.snake[0], idleState.snake[0], "tick is no-op when status=idle");
+
+    // ---- tick: eat food → grow + score ----
+    const f0 = { ...initial(CONFIG), status: "playing" };
+    const headF = f0.snake[0];
+    const foodPos = { x: headF.x + f0.dir.x, y: headF.y + f0.dir.y };
+    const f1 = update({ ...f0, food: foodPos }, { type: "tick" });
+    eq(f1.snake.length, f0.snake.length + 1, "snake grows by 1 when food eaten");
+    eq(f1.score, CONFIG.scorePerPellet, "score += scorePerPellet on eat");
+    eq(f1.pellets, 1, "pellets count incremented");
+    assert(f1.food.x !== foodPos.x || f1.food.y !== foodPos.y, "food respawns to a different cell");
+
+    // ---- tick speed accelerates after pelletsPerStep pellets ----
+    let speedState = { ...initial(CONFIG), status: "playing", pellets: CONFIG.pelletsPerStep - 1 };
+    const headSp = speedState.snake[0];
+    speedState = { ...speedState, food: { x: headSp.x + 1, y: headSp.y } };
+    const sped = update(speedState, { type: "tick" });
+    assert(sped.tickHz > CONFIG.tickHzStart, `tickHz increases after ${CONFIG.pelletsPerStep} pellets (got ${sped.tickHz})`);
+
+    // ---- tickHz capped at tickHzMax ----
+    let cap = { ...initial(CONFIG), status: "playing", tickHz: CONFIG.tickHzMax, pellets: 999 };
+    const headCap = cap.snake[0];
+    cap = { ...cap, food: { x: headCap.x + 1, y: headCap.y } };
+    const capped = update(cap, { type: "tick" });
+    eq(capped.tickHz, CONFIG.tickHzMax, "tickHz capped at tickHzMax");
   </script>
 </body>
 </html>

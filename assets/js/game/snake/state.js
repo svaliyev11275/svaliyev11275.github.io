@@ -72,8 +72,24 @@ export function update(state, action) {
       const dir = state.pendingDir || state.dir;
       const head = state.snake[0];
       const newHead = { x: head.x + dir.x, y: head.y + dir.y };
-      const newSnake = [newHead, ...state.snake.slice(0, -1)];
-      return { ...state, dir, pendingDir: null, snake: newSnake };
+
+      const ate = newHead.x === state.food.x && newHead.y === state.food.y;
+      const newSnake = ate
+        ? [newHead, ...state.snake]
+        : [newHead, ...state.snake.slice(0, -1)];
+
+      let next = { ...state, dir, pendingDir: null, snake: newSnake };
+
+      if (ate) {
+        next.score   = state.score + state._scorePerPellet;
+        next.pellets = state.pellets + 1;
+        next.food    = randEmptyCell(next);
+        const steps  = Math.floor(next.pellets / state._pelletsPerStep);
+        const speed  = state._tickHzStart + steps * state._tickHzStep;
+        next.tickHz  = Math.min(speed, state._tickHzMax);
+      }
+
+      return next;
     }
 
     default:
