@@ -33,6 +33,26 @@
     // ---- start ----
     const s4 = update(s0, { type: "start" });
     eq(s4.status, "playing", "start transitions idle → playing");
+
+    // ---- tick: pendingDir is applied ----
+    const t0 = { ...initial(CONFIG), status: "playing", pendingDir: { x: 0, y: -1 } };
+    const t1 = update(t0, { type: "tick" });
+    eq(t1.dir, { x: 0, y: -1 }, "tick applies pendingDir to dir");
+    eq(t1.pendingDir, null, "tick clears pendingDir");
+
+    // ---- tick: head moves by dir ----
+    const t2 = { ...initial(CONFIG), status: "playing" };
+    const headBefore = t2.snake[0];
+    const t3 = update(t2, { type: "tick" });
+    eq(t3.snake[0], { x: headBefore.x + 1, y: headBefore.y }, "tick moves head by dir.x=1");
+
+    // ---- tick: tail is dropped (length stays the same when no food eaten) ----
+    eq(t3.snake.length, t2.snake.length, "snake length unchanged when no food eaten");
+
+    // ---- tick: only fires when status === "playing" ----
+    const idleState = { ...initial(CONFIG), status: "idle" };
+    const idleAfter = update(idleState, { type: "tick" });
+    eq(idleAfter.snake[0], idleState.snake[0], "tick is no-op when status=idle");
   </script>
 </body>
 </html>

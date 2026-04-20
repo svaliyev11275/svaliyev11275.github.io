@@ -67,6 +67,15 @@ export function update(state, action) {
       return { ...state, status: "playing" };
     }
 
+    case "tick": {
+      if (state.status !== "playing") return state;
+      const dir = state.pendingDir || state.dir;
+      const head = state.snake[0];
+      const newHead = { x: head.x + dir.x, y: head.y + dir.y };
+      const newSnake = [newHead, ...state.snake.slice(0, -1)];
+      return { ...state, dir, pendingDir: null, snake: newSnake };
+    }
+
     default:
       return state;
   }
