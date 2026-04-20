@@ -1,0 +1,38 @@
+/* pages/home.css — home-specific layout (hero + featured strip) */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-lg) var(--ease-out),
+              transform var(--dur-lg) var(--ease-out);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.home-featured {
+  padding-block: var(--s-section);
+  border-top: 1px solid var(--rule);
+}
+
+.home-featured__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--s-6);
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.home-featured__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--s-5);
+}
+
+.home-featured__more {
+  margin-top: var(--s-6);
+  text-align: right;
+}
