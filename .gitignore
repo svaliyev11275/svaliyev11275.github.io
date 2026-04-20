@@ -1,0 +1,28 @@
+# OS + editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Node (unused on this project, defensive)
+node_modules/
+
+# Build output (none expected, defensive)
+dist/
+build/
+.next/
+.vercel/
+
+# Image sources (delivered versions are checked in; sources stay local)
+assets/img/source/
+
+# Claude memory/plugin cache artifacts
+.remember/
