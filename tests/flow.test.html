@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>flow-field force tests</title></head>
+<body>
+  <h1>flow-field computeParticleForces tests — open DevTools console</h1>
+  <script type="module">
+    import { assert, eq } from "./_assert.js";
+    import { computeParticleForces } from "../assets/js/game/flow-field/particles.js";
+    import { CONFIG } from "../assets/js/game/flow-field/config.js";
+
+    // ---------- 1. No pointer, no bursts: only base field applied ----------
+    const a = computeParticleForces(
+      100, 100, 0, 0,
+      { x: 0, y: 0, active: false },
+      [],
+      0,
+      CONFIG
+    );
+    assert(typeof a.vx === "number" && typeof a.vy === "number", "returns numeric vx/vy");
+    const mag = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
+    assert(Math.abs(mag - CONFIG.FIELD_STRENGTH) < 0.001, `field-only magnitude ≈ FIELD_STRENGTH (got ${mag.toFixed(3)})`);
+
+    // ---------- 2. Active pointer pulls particle toward cursor ----------
+    const b = computeParticleForces(
+      100, 100, 0, 0,
+      { x: 200, y: 100, active: true },
+      [],
+      0,
+      CONFIG
+    );
+    assert(b.vx > 0, `magnet pulls +x toward cursor (vx=${b.vx.toFixed(3)})`);
+    assert(Math.abs(b.vy) < Math.abs(b.vx), `pull is primarily along x axis (|vy|=${Math.abs(b.vy).toFixed(3)} < |vx|=${Math.abs(b.vx).toFixed(3)})`);
+
+    // ---------- 3. Burst pushes particle away ----------
+    const c = computeParticleForces(
+      100, 100, 0, 0,
+      { x: 0, y: 0, active: false },
+      [{ x: 100, y: 150, strength: CONFIG.BURST_STRENGTH_INIT, born: 0 }],
+      0,
+      CONFIG
+    );
+    assert(c.vy < 0, `burst pushes -y away from burst (vy=${c.vy.toFixed(3)})`);
+
+    // ---------- 4. Damping reduces existing velocity ----------
+    const d = computeParticleForces(
+      100, 100, 10, 0,
+      { x: 0, y: 0, active: false },
+      [],
+      0,
+      CONFIG
+    );
+    assert(d.vx < 10, `damping reduces incoming velocity (10 → ${d.vx.toFixed(3)})`);
+    assert(d.vx > 10 * CONFIG.DAMPING - 1, `damping roughly preserves velocity × DAMPING (expected ≈ ${10*CONFIG.DAMPING})`);
+
+    // ---------- 5. Velocity cap applies on huge cursor pull ----------
+    const e = computeParticleForces(
+      100, 100, 0, 0,
+      { x: 103, y: 100, active: true },
+      [],
+      0,
+      CONFIG
+    );
+    const eMag = Math.sqrt(e.vx * e.vx + e.vy * e.vy);
+    assert(eMag <= CONFIG.V_MAX + 0.01, `velocity capped at V_MAX (got ${eMag.toFixed(3)}, cap ${CONFIG.V_MAX})`);
+
+    // ---------- 6. Singularity guard: pointer exactly on particle doesn't explode ----------
+    const f = computeParticleForces(
+      100, 100, 0, 0,
+      { x: 100, y: 100, active: true },
+      [],
+      0,
+      CONFIG
+    );
+    assert(Number.isFinite(f.vx) && Number.isFinite(f.vy), "no NaN/Infinity when pointer on particle");
+    const fMag = Math.sqrt(f.vx * f.vx + f.vy * f.vy);
+    assert(fMag <= CONFIG.V_MAX + 0.01, `still capped when pointer on particle (got ${fMag.toFixed(3)})`);
+  </script>
+</body>
+</html>
