@@ -35,7 +35,8 @@ function syncHUD() {
 }
 
 function applyMove(dir) {
-  if (state.status === "over") return;
+  // Block input while overlay is visible ("won" until user hits Continue, "over" terminal).
+  if (state.status === "over" || state.status === "won") return;
   const before = state.board.slice();
   state = update(state, { type: "move", dir });
   const boardChanged = before.some((v, i) => v !== state.board[i]);
