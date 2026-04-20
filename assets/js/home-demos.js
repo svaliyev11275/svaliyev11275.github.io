@@ -1,25 +1,39 @@
 /* home-demos.js — looping mini-trailers for home featured cards.
    Self-contained; no imports from game modules (keeps Home lightweight).
    Pause when off-screen via IntersectionObserver.
-   Honor prefers-reduced-motion — render one static frame, stop. */
+   Honor prefers-reduced-motion — render one static frame, stop.
+
+   All canvases use a 600x400 buffer (exact 3:2) to match card cover aspect.
+   Each demo draws its natural geometry centered inside; margins fill with
+   a demo-specific background color. No CSS object-fit needed. */
+
+const CANVAS_W = 600;
+const CANVAS_H = 400;
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function setup(canvas, cssW, cssH) {
+function setup(canvas, bgColor) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width  = cssW * dpr;
-  canvas.height = cssH * dpr;
+  canvas.width  = CANVAS_W * dpr;
+  canvas.height = CANVAS_H * dpr;
   const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
-  return { ctx, w: cssW, h: cssH };
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  return { ctx, w: CANVAS_W, h: CANVAS_H };
 }
 
 // ---------- Snake trailer ----------
 
 function demoSnake(canvas) {
-  const COLS = 16, ROWS = 11, CELL = 20;
-  const { ctx, w, h } = setup(canvas, COLS * CELL, ROWS * CELL);
+  const COLS = 20, ROWS = 13, CELL = 25;
+  const GRID_W = COLS * CELL;         // 500
+  const GRID_H = ROWS * CELL;         // 325
+  const OX = (CANVAS_W - GRID_W) / 2; // 50
+  const OY = (CANVAS_H - GRID_H) / 2; // 37.5
   const C = { bg: "#0F1A1A", body: "#1E8A8A", head: "#3FB5B5", food: "#D69A2E" };
+  const { ctx, w, h } = setup(canvas, C.bg);
+
   let snake, food, dir, raf = 0, last = 0;
 
   function spawnFood() {
@@ -30,7 +44,7 @@ function demoSnake(canvas) {
   }
 
   function reset() {
-    snake = [{ x: 8, y: 5 }, { x: 7, y: 5 }, { x: 6, y: 5 }];
+    snake = [{ x: 10, y: 6 }, { x: 9, y: 6 }, { x: 8, y: 6 }];
     dir = { x: 1, y: 0 };
     food = spawnFood();
   }
@@ -58,21 +72,21 @@ function demoSnake(canvas) {
     const ate = nx === food.x && ny === food.y;
     snake = ate ? [{ x: nx, y: ny }, ...snake] : [{ x: nx, y: ny }, ...snake.slice(0, -1)];
     if (ate) food = spawnFood();
-    if (snake.length > 14) reset();
+    if (snake.length > 18) reset();
   }
 
   function render() {
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < snake.length; i++) {
       ctx.fillStyle = i === 0 ? C.head : C.body;
-      ctx.fillRect(snake[i].x * CELL + 2, snake[i].y * CELL + 2, CELL - 4, CELL - 4);
+      ctx.fillRect(OX + snake[i].x * CELL + 2, OY + snake[i].y * CELL + 2, CELL - 4, CELL - 4);
     }
     ctx.fillStyle = C.food;
-    ctx.fillRect(food.x * CELL + 4, food.y * CELL + 4, CELL - 8, CELL - 8);
+    ctx.fillRect(OX + food.x * CELL + 5, OY + food.y * CELL + 5, CELL - 10, CELL - 10);
   }
 
   function frame(now) {
-    if (now - last >= 140) { tick(); last = now; }
+    if (now - last >= 130) { tick(); last = now; }
     render();
     raf = requestAnimationFrame(frame);
   }
@@ -88,9 +102,12 @@ function demoSnake(canvas) {
 // ---------- 2048 trailer ----------
 
 function demo2048(canvas) {
-  const SIZE = 4, CELL = 56, GAP = 6;
-  const total = SIZE * CELL + (SIZE + 1) * GAP;
-  const { ctx, w, h } = setup(canvas, total, total);
+  const SIZE = 4, CELL = 72, GAP = 6;
+  const BOARD = SIZE * CELL + (SIZE + 1) * GAP;  // 318
+  const OX = (CANVAS_W - BOARD) / 2;             // 141
+  const OY = (CANVAS_H - BOARD) / 2;             // 41
+  const BG = "#E7E4DC";
+  const { ctx, w, h } = setup(canvas, BG);
   const colors = { 2: "#F5ECD7", 4: "#EADFBE", 8: "#E0C89A", 16: "#D69A2E", 32: "#C27F20", 64: "#A66418", 128: "#8A4A12", 256: "#6E3B10", 512: "#532C0C" };
   const inkLight = { 2: "#2E2A20", 4: "#2E2A20" };
   let board = new Array(16).fill(0), raf = 0, last = 0, step = 0;
@@ -134,16 +151,17 @@ function demo2048(canvas) {
   }
 
   function render() {
-    ctx.fillStyle = "#E7E4DC"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, w, h);
     for (let r = 0; r < SIZE; r++) {
       for (let c = 0; c < SIZE; c++) {
         const v = board[r * SIZE + c];
-        const x = GAP + c * (CELL + GAP), y = GAP + r * (CELL + GAP);
+        const x = OX + GAP + c * (CELL + GAP);
+        const y = OY + GAP + r * (CELL + GAP);
         ctx.fillStyle = v === 0 ? "rgba(17,17,17,0.08)" : (colors[v] || "#1E8A8A");
-        ctx.beginPath(); ctx.roundRect(x, y, CELL, CELL, 4); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x, y, CELL, CELL, 5); ctx.fill();
         if (v !== 0) {
           ctx.fillStyle = inkLight[v] || "#FAFAF7";
-          ctx.font = `700 ${v < 100 ? 22 : v < 1000 ? 18 : 14}px "Fraunces", Georgia, serif`;
+          ctx.font = `700 ${v < 100 ? 28 : v < 1000 ? 22 : 18}px "Fraunces", Georgia, serif`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(String(v), x + CELL / 2, y + CELL / 2);
         }
@@ -167,14 +185,13 @@ function demo2048(canvas) {
 // ---------- Flow Field trailer ----------
 
 function demoFlow(canvas) {
-  const { ctx, w, h } = setup(canvas, 400, 267);
-  const count = 1200;
+  const { ctx, w, h } = setup(canvas, "#0B0C14");
+  const count = 1800;
   const P = new Float32Array(count * 4);
   for (let i = 0; i < count; i++) {
     P[i * 4]     = Math.random() * w;
     P[i * 4 + 1] = Math.random() * h;
   }
-  ctx.fillStyle = "#0B0C14"; ctx.fillRect(0, 0, w, h);
   let raf = 0;
 
   function frame(now) {
