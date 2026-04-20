@@ -115,7 +115,29 @@ export function update(state, action) {
 
       if (next.score > next.hiscore) next.hiscore = next.score;
 
+      if (!next.continueAfterWin && next.board.includes(state._winTile)) {
+        next.status = "won";
+      }
+
       return next;
+    }
+
+    case "continue": {
+      return { ...state, continueAfterWin: true, status: "playing" };
+    }
+
+    case "checkGameOver": {
+      const hasEmpty = state.board.some(v => v === 0);
+      if (hasEmpty) return state;
+      const s = state.size;
+      for (let r = 0; r < s; r++) {
+        for (let c = 0; c < s; c++) {
+          const i = r * s + c;
+          if (c + 1 < s && state.board[i] === state.board[i + 1]) return state;
+          if (r + 1 < s && state.board[i] === state.board[i + s]) return state;
+        }
+      }
+      return { ...state, status: "over" };
     }
 
     case "reset": {

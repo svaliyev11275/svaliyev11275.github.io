@@ -133,6 +133,51 @@
     const m9 = update(m8, { type: "move", dir: "left" });
     const after = m9.board.filter(v => v !== 0).length;
     eq(after, before, "move with no change doesn't spawn");
+
+    // ---- win detection ----
+    const winState = {
+      size: 4, score: 0, hiscore: 0, status: "playing", continueAfterWin: false,
+      board: [
+        1024, 1024, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+      ],
+      _winTile: 2048, _spawnProbs: { 2: 0.9, 4: 0.1 },
+    };
+    const wonState = update(winState, { type: "move", dir: "left" });
+    eq(wonState.status, "won", "reaching 2048 sets status=won");
+
+    const continuedState = update(wonState, { type: "continue" });
+    eq(continuedState.continueAfterWin, true, "continue flag set");
+    eq(continuedState.status, "playing", "continue sets status=playing");
+
+    // ---- game over: no empty cells, no adjacent equal pairs ----
+    const deadState = {
+      size: 4, score: 0, hiscore: 0, status: "playing", continueAfterWin: false,
+      board: [
+        2, 4, 2, 4,
+        4, 2, 4, 2,
+        2, 4, 2, 4,
+        4, 2, 4, 2,
+      ],
+      _winTile: 2048, _spawnProbs: { 2: 0.9, 4: 0.1 },
+    };
+    const deadAfterCheck = update(deadState, { type: "checkGameOver" });
+    eq(deadAfterCheck.status, "over", "full board, no merges sets status=over");
+
+    const aliveState = {
+      size: 4, score: 0, hiscore: 0, status: "playing", continueAfterWin: false,
+      board: [
+        2, 4, 2, 4,
+        4, 2, 4, 2,
+        2, 4, 2, 0,
+        4, 2, 4, 2,
+      ],
+      _winTile: 2048, _spawnProbs: { 2: 0.9, 4: 0.1 },
+    };
+    const aliveAfterCheck = update(aliveState, { type: "checkGameOver" });
+    eq(aliveAfterCheck.status, "playing", "empty cell present keeps status=playing");
   </script>
 </body>
 </html>
