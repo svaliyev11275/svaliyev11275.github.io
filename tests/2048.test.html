@@ -15,6 +15,67 @@
     eq(s0.score, 0, "initial score = 0");
     eq(s0.status, "playing", "initial status = playing");
     assert(s0.board.every(v => v === 0 || v === 2 || v === 4), "all spawned tiles are 2 or 4");
+
+    // ---- rotateCW: 4x4 grid ----
+    const src = [
+      0, 1, 2, 3,
+      4, 5, 6, 7,
+      8, 9, 10, 11,
+      12, 13, 14, 15
+    ];
+    const rotated = rotateCW(src, 4);
+    eq(rotated, [
+      12, 8, 4, 0,
+      13, 9, 5, 1,
+      14, 10, 6, 2,
+      15, 11, 7, 3,
+    ], "rotateCW rotates 4x4 by 90 degrees clockwise");
+
+    eq(rotateCW(rotateCW(rotateCW(rotateCW(src, 4), 4), 4), 4), src, "4x rotateCW = identity");
+
+    // ---- moveLeft: basic slide + merge ----
+    const board1 = [
+      0, 2, 0, 2,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+    ];
+    const r1 = moveLeft(board1, 4);
+    eq(r1.board.slice(0, 4), [4, 0, 0, 0], "moveLeft merges [0,2,0,2] to [4,0,0,0]");
+    eq(r1.scoreGained, 4, "moveLeft score gained = 4");
+    eq(r1.changed, true, "moveLeft changed = true");
+
+    // ---- moveLeft: no-op ----
+    const board2 = [
+      2, 4, 8, 16,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+    ];
+    const r2 = moveLeft(board2, 4);
+    eq(r2.board.slice(0, 4), [2, 4, 8, 16], "moveLeft no-op when row already left-packed");
+    eq(r2.changed, false, "moveLeft changed = false on no-op");
+
+    // ---- moveLeft: no double-merge ----
+    const board3 = [
+      2, 2, 2, 2,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+    ];
+    const r3 = moveLeft(board3, 4);
+    eq(r3.board.slice(0, 4), [4, 4, 0, 0], "moveLeft no double-merge: [2,2,2,2] to [4,4,0,0]");
+    eq(r3.scoreGained, 8, "moveLeft score gained = 8");
+
+    // ---- moveLeft: merge-then-slide ----
+    const board4 = [
+      2, 0, 2, 4,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+      0, 0, 0, 0,
+    ];
+    const r4 = moveLeft(board4, 4);
+    eq(r4.board.slice(0, 4), [4, 4, 0, 0], "moveLeft: [2,0,2,4] to [4,4,0,0]");
   </script>
 </body>
 </html>

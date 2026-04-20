@@ -38,13 +38,50 @@ export function initial(config) {
   };
 }
 
-// Stubs — replaced with real implementations in Task 4.
-export function moveLeft(board, size) {
-  return { board: board.slice(), scoreGained: 0, changed: false };
+export function rotateCW(board, size) {
+  const next = new Array(board.length).fill(0);
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      next[c * size + (size - 1 - r)] = board[r * size + c];
+    }
+  }
+  return next;
 }
 
-export function rotateCW(board, size) {
-  return board.slice();
+function slideRowLeft(row) {
+  const nonZero = row.filter(v => v !== 0);
+  const merged = [];
+  let scoreGained = 0;
+  let i = 0;
+  while (i < nonZero.length) {
+    if (i + 1 < nonZero.length && nonZero[i] === nonZero[i + 1]) {
+      const sum = nonZero[i] * 2;
+      merged.push(sum);
+      scoreGained += sum;
+      i += 2;
+    } else {
+      merged.push(nonZero[i]);
+      i++;
+    }
+  }
+  while (merged.length < row.length) merged.push(0);
+  return { row: merged, scoreGained };
+}
+
+export function moveLeft(board, size) {
+  const nextBoard = new Array(board.length);
+  let totalScore = 0;
+  let changed = false;
+  for (let r = 0; r < size; r++) {
+    const row = board.slice(r * size, r * size + size);
+    const { row: slid, scoreGained } = slideRowLeft(row);
+    for (let c = 0; c < size; c++) {
+      nextBoard[r * size + c] = slid[c];
+      if (slid[c] !== row[c]) changed = true;
+    }
+    totalScore += scoreGained;
+  }
+  return { board: nextBoard, scoreGained: totalScore, changed };
 }
 
 export function update(state, action) {
