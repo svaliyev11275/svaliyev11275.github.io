@@ -2,11 +2,205 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>2048 Origami — SITE 1101</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>2048 Origami — [NAME] · SITE 1101</title>
+  <meta name="description" content="Tile puzzle built in DOM + CSS Grid — same state-reducer contract as Snake, different render layer. Swipe + keyboard input, localStorage high score.">
+  <link rel="canonical" href="https://[USER].github.io/SITE-1101/projects/2048/">
+
+  <meta property="og:title" content="2048 Origami — [NAME]">
+  <meta property="og:description" content="DOM-rendered tile puzzle. Merge pairs, reach 2048.">
+  <meta property="og:image" content="/SITE-1101/assets/img/projects/2048/cover-placeholder.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://[USER].github.io/SITE-1101/projects/2048/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#1E8A8A" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#3FB5B5" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" href="/SITE-1101/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/SITE-1101/favicon.ico">
+  <link rel="apple-touch-icon" href="/SITE-1101/apple-touch-icon.png">
+
+  <link rel="preload" as="font" href="/SITE-1101/assets/fonts/fraunces-700.woff2" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/SITE-1101/assets/css/reset.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/tokens.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/fonts.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/base.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/components/nav.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/components/footer.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/components/button.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/pages/project-detail.css">
+  <link rel="stylesheet" href="/SITE-1101/assets/css/pages/p2048.css">
 </head>
-<body>
-  <h1>2048 Origami</h1>
-  <p>Placeholder. Content lands in later tasks.</p>
+<body class="page-2048">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="site-nav__wordmark" href="/SITE-1101/">[NAME]</a>
+      <nav class="site-nav__links" aria-label="Primary">
+        <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
+        <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
+        <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+      </nav>
+      <div class="site-nav__icons">
+        <a class="site-nav__icon" href="https://github.com/[USER]/SITE-1101" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        </a>
+        <a class="site-nav__icon" href="[CODECADEMY_URL]" target="_blank" rel="noopener" aria-label="Codecademy profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 14h8"/><path d="M8 10h5"/></svg>
+        </a>
+      </div>
+      <details class="site-nav__menu">
+        <summary class="site-nav__menu-summary" aria-label="Menu"></summary>
+        <div class="site-nav__menu-panel">
+          <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
+          <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
+          <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="container pd">
+
+    <p class="pd__label">04 / PROJECT · 2048 ORIGAMI</p>
+    <h1 class="pd__title">2048 Origami.</h1>
+    <p class="pd__pitch">Tile puzzle rendered in DOM + CSS Grid. Same reducer contract as Snake, different render layer.</p>
+
+    <p class="pd__meta">
+      <span>DATE <strong>2026-04</strong></span>
+      <span>STACK <strong>HTML · CSS GRID · ES MODULES</strong></span>
+      <span>ROLE <strong>solo</strong></span>
+    </p>
+
+    <section class="pd__game" aria-labelledby="game-heading">
+      <h2 id="game-heading" class="sr-only">2048 Origami game</h2>
+
+      <div id="board"
+           class="p2048-board"
+           tabindex="0"
+           role="application"
+           aria-label="2048 Origami game. Use arrow keys, WASD, or swipe to merge tiles.">
+        <div class="p2048-board__grid" aria-hidden="true">
+          <div class="p2048-board__cell"></div><div class="p2048-board__cell"></div><div class="p2048-board__cell"></div><div class="p2048-board__cell"></div>
+          <div class="p2048-board__cell"></div><div class="p2048-board__cell"></div><div class="p2048-board__cell"></div><div class="p2048-board__cell"></div>
+          <div class="p2048-board__cell"></div><div class="p2048-board__cell"></div><div class="p2048-board__cell"></div><div class="p2048-board__cell"></div>
+          <div class="p2048-board__cell"></div><div class="p2048-board__cell"></div><div class="p2048-board__cell"></div><div class="p2048-board__cell"></div>
+        </div>
+        <div class="p2048-board__tiles" id="tiles"></div>
+        <div class="p2048-overlay" id="overlay" aria-live="polite">
+          <div>
+            <h3 id="overlay-title">You win</h3>
+            <p id="overlay-sub">Tap Continue to keep merging.</p>
+            <button class="btn btn-primary" id="overlay-btn">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pd__hud" aria-live="off">
+        <span>SCORE <strong id="score">0</strong></span>
+        <span>BEST <strong id="hiscore">0</strong></span>
+      </div>
+
+      <div class="pd__controls" role="group" aria-label="Game controls">
+        <button class="pd__dpad-btn" data-action="up"    aria-label="Slide up">↑</button>
+        <button class="pd__dpad-btn" data-action="left"  aria-label="Slide left">←</button>
+        <button class="pd__dpad-btn" data-action="right" aria-label="Slide right">→</button>
+        <button class="pd__dpad-btn" data-action="down"  aria-label="Slide down">↓</button>
+      </div>
+
+      <div class="pd__action-row">
+        <button class="btn btn-secondary" id="reset-btn">Reset</button>
+      </div>
+
+      <div class="sr-only" aria-live="polite" id="announcer"></div>
+
+      <details class="pd__how">
+        <summary>How to play</summary>
+        <p>Arrow keys, WASD, or swipe on the board. Merge two equal tiles; combined tile doubles. Reach 2048 to win (you can keep going). If no moves remain, it's game over. Press Reset to start fresh — your best score persists.</p>
+      </details>
+    </section>
+
+    <section class="pd__section">
+      <h2>02 / Lead</h2>
+      <p>The classic tile puzzle, rewritten to prove the game architecture from Neon Snake isn't tied to HTML Canvas. The state reducer is the same shape — <code>(state, action) → state</code> — but the render layer is pure DOM with CSS Grid. The trick that makes the code compact: one <code>moveLeft</code> reducer, and the other three directions fall out by rotating the board 90°, 180°, 270° clockwise, calling <code>moveLeft</code>, and rotating back.</p>
+    </section>
+
+    <section class="pd__section">
+      <h2>03 / What I built</h2>
+      <ul>
+        <li>A pure-reducer 4×4 tile merge with a single <code>moveLeft</code> function and a rotate trick for the other three directions.</li>
+        <li>DOM/CSS Grid renderer with absolutely-positioned tiles tweened via <code>transform</code> and <code>transition</code>.</li>
+        <li>Swipe input on touch (pointerdown + pointerup with 20px threshold) alongside arrow keys and on-screen D-pad.</li>
+        <li>Spawn animation (scale + opacity pop) and merge animation (scale pulse), reduced-motion safe.</li>
+        <li>localStorage high-score persisted under <code>2048:hiscore</code>; win overlay at 2048 with "Continue" action.</li>
+      </ul>
+    </section>
+
+    <section class="pd__section">
+      <h2>04 / What I tried that didn't work</h2>
+      <ul>
+        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — One thing about the merge logic or rendering that didn't work first time.</li>
+        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — Another dead-end or refactor.</li>
+      </ul>
+    </section>
+
+    <section class="pd__section">
+      <h2>05 / What I learned</h2>
+      <ul>
+        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — A specific take-away about reducers, DOM manipulation, or tween timing.</li>
+        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — Another lesson — concrete, not generic.</li>
+      </ul>
+    </section>
+
+    <section class="pd__section">
+      <h2>06 / Links</h2>
+      <p>
+        <a href="https://github.com/[USER]/SITE-1101/tree/main/assets/js/game/2048" target="_blank" rel="noopener">Source on GitHub →</a><br>
+        <a href="/SITE-1101/projects/">Back to projects →</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__col">
+        <p class="site-footer__wordmark">[NAME]</p>
+        <p class="site-footer__tagline">First-year [PROGRAM] at [UNIVERSITY]. Small things, shipped.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>Site</h2>
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="/SITE-1101/">Home</a>
+          <a href="/SITE-1101/about/">About</a>
+          <a href="/SITE-1101/projects/">Projects</a>
+        </nav>
+      </div>
+      <div class="site-footer__col">
+        <h2>Profiles</h2>
+        <div class="site-footer__icons">
+          <a href="https://github.com/[USER]/SITE-1101" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          </a>
+          <a href="[CODECADEMY_URL]" target="_blank" rel="noopener" aria-label="Codecademy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 14h8"/><path d="M8 10h5"/></svg>
+          </a>
+        </div>
+        <p class="site-footer__stamp">Last pushed: [YYYY-MM-DD]</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>Colophon</h2>
+        <p class="site-footer__colophon">Set in Fraunces and Inter. Code in JetBrains Mono. Built from scratch in HTML, CSS, and vanilla JavaScript. Hosted on GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/SITE-1101/assets/js/nav.js" defer></script>
+  <script type="module" src="/SITE-1101/assets/js/game/2048/index.js" defer></script>
 </body>
 </html>
