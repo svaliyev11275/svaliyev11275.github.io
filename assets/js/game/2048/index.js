@@ -16,7 +16,11 @@ const overlayTitle  = document.getElementById("overlay-title");
 const overlaySub    = document.getElementById("overlay-sub");
 const overlayBtn    = document.getElementById("overlay-btn");
 
-if (!board) throw new Error("2048: #board missing");
+// Fail loud at entry if required UI elements are missing — better than silent no-ops deep in handlers.
+const REQUIRED = { board, tilesEl, scoreEl, hiEl, announcer, resetBtn, overlayEl, overlayTitle, overlaySub, overlayBtn };
+for (const [name, el] of Object.entries(REQUIRED)) {
+  if (!el) throw new Error(`2048: required element missing: ${name}`);
+}
 
 let state = initial(CONFIG);
 const stored = Number(localStorage.getItem(CONFIG.storageKey));
@@ -101,7 +105,7 @@ board.addEventListener("pointerup", (e) => {
 });
 board.addEventListener("pointercancel", () => { pointerStart = null; });
 
-resetBtn?.addEventListener("click", () => {
+resetBtn.addEventListener("click", () => {
   state = update(state, { type: "reset" });
   renderer.render(state);
   syncHUD();
@@ -109,7 +113,7 @@ resetBtn?.addEventListener("click", () => {
   board.focus();
 });
 
-overlayBtn?.addEventListener("click", () => {
+overlayBtn.addEventListener("click", () => {
   const action = overlayBtn.dataset.action;
   if (action === "continue") state = update(state, { type: "continue" });
   else if (action === "reset") state = update(state, { type: "reset" });

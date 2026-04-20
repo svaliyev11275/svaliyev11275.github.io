@@ -8,7 +8,11 @@ const canvas   = document.getElementById("flow");
 const pauseBtn = document.getElementById("pause-btn");
 const resetBtn = document.getElementById("reset-btn");
 
-if (!canvas) throw new Error("flow: #flow canvas missing");
+// Fail loud at entry if required UI elements are missing.
+const REQUIRED = { canvas, pauseBtn, resetBtn };
+for (const [name, el] of Object.entries(REQUIRED)) {
+  if (!el) throw new Error(`flow: required element missing: ${name}`);
+}
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cores = navigator.hardwareConcurrency || 4;
@@ -45,18 +49,18 @@ function stop() {
 
 rafId = requestAnimationFrame(frame);
 
-pauseBtn?.addEventListener("click", () => {
+pauseBtn.addEventListener("click", () => {
   if (running) { stop(); pauseBtn.textContent = "Resume"; }
   else         { start(); pauseBtn.textContent = "Pause"; }
 });
 
-resetBtn?.addEventListener("click", () => {
+resetBtn.addEventListener("click", () => {
   particles = seed(renderer.width, renderer.height, particleCount);
 });
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
-  else if (pauseBtn?.textContent !== "Resume") start();
+  else if (pauseBtn.textContent !== "Resume") start();
 });
 
 let prevW = renderer.width;
