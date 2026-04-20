@@ -1,0 +1,40 @@
+/* fonts.css — self-hosted @font-face declarations
+   Loaded before tokens.css consumes the font stacks.
+   Latin subset only; file sizes target ~15–25 KB each.
+
+   NOTE: Actual .woff2 files are not yet in assets/fonts/.
+   Until student drops them in, the fallback stacks in tokens.css apply
+   (Georgia for display, system-ui for body, ui-monospace for mono).
+   See docs/superpowers/plans/2026-04-20-site1101-foundation-and-home.md Task 5. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
