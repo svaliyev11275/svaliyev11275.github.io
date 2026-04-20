@@ -19,12 +19,20 @@
 
 .hero__headline {
   font-family: var(--font-display);
-  font-size: var(--step-6);
+  font-size: var(--step-4);
   font-weight: 700;
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-display);
   color: var(--ink);
   max-width: 20ch;
+}
+
+@media (min-width: 768px) {
+  .hero__headline { font-size: var(--step-5); }
+}
+
+@media (min-width: 1024px) {
+  .hero__headline { font-size: var(--step-6); }
 }
 
 .hero__lead {
