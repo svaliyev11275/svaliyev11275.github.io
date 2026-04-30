@@ -29,3 +29,10 @@ assets/img/source/
 
 # Superpowers brainstorming session artifacts
 .superpowers/
+
+# Playwright MCP scratch outputs
+.playwright-mcp/
+*.png
+!favicon.png
+!apple-touch-icon.png
+!assets/img/**/*.png

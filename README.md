@@ -2,7 +2,7 @@
 
 First-year personal portfolio for SITE 1101 (Principles of Information Systems, Spring 2026). Static site, HTML + CSS + vanilla JavaScript, hosted on GitHub Pages.
 
-**Live URL:** https://[USER].github.io/SITE-1101/
+**Live URL:** https://svaliyev11275.github.io/SITE-1101/
 
 ## Screenshots
 
@@ -27,7 +27,7 @@ Chosen direction: **Tokyo Grid** (see `docs/design-reference.png`). Numbered sec
 
 ```bash
 # 1. Clone
-git clone https://github.com/[USER]/SITE-1101.git
+git clone https://github.com/svaliyev11275/SITE-1101.git
 cd SITE-1101
 
 # 2. Serve
@@ -114,13 +114,13 @@ Before pushing to `main` for the final graded deploy, verify each:
 
 Global find/replace across the repo, in this order:
 
-1. `[USER]` → your GitHub username (appears in ~60 places).
-2. `[NAME]` → your full name.
-3. `[PROGRAM]` → your degree/program.
-4. `[UNIVERSITY]` → your school name.
-5. `[CITY]` → your home city.
-6. `[CODECADEMY_URL]` → full URL of your Codecademy profile.
-7. `[YYYY-MM-DD]` → last-pushed stamp in each footer (8 files).
+1. `svaliyev11275` → your GitHub username (appears in ~60 places).
+2. `Shamir Valiyev` → your full name.
+3. `BSIT` → your degree/program.
+4. `ADA University` → your school name.
+5. `Baku` → your home city.
+6. `https://www.codecademy.com/profiles/ShamirValiyev` → full URL of your Codecademy profile.
+7. `2026-04-21` → last-pushed stamp in each footer (8 files).
 8. About-page bio blocks (`[OTHER COURSES]`, `[TOPICS]`, `[CLUBS / VOLUNTEERING / SIDE-PROJECTS]`, `[LANGUAGE / FRAMEWORK / LIBRARY]`, `[BOOK / COURSE / DOC]`, `[ONE PARAGRAPH ...]`).
 9. `[STUDENT TO FILL]` pills on each project detail page (Snake, Hour of Code, Robotics, 2048, Flow Field) — 2-6 pills per page.
 10. Hour of Code specifics: `[HOUR OF CODE PROJECT TITLE]`, `[ONE-SENTENCE PITCH]`, `[DATE]`, `[STACK]`, `[HOUR_OF_CODE_LINK]`.
@@ -190,4 +190,4 @@ Test each page at iPhone SE 375×667, iPad 768×1024, 1440p desktop. Zero horizo
 
 ## License
 
-Source code: MIT. Content (text, images): © 2026 [NAME], all rights reserved unless noted.
+Source code: MIT. Content (text, images): © 2026 Shamir Valiyev, all rights reserved unless noted.
