@@ -2,7 +2,7 @@
 
 First-year personal portfolio for SITE 1101 (Principles of Information Systems, Spring 2026). Static site, HTML + CSS + vanilla JavaScript, hosted on GitHub Pages.
 
-**Live URL:** https://svaliyev11275.github.io/SITE-1101/
+**Live URL:** https://svaliyev11275.github.io/
 
 ## Screenshots
 
@@ -149,7 +149,7 @@ Global find/replace across the repo, in this order:
 
 - [ ] Repo public on GitHub.
 - [ ] Settings → Pages → Source: Deploy from a branch → Branch: `main` → `/ (root)`.
-- [ ] Hard-refresh `https://<user>.github.io/SITE-1101/` after ~60 seconds; Home loads.
+- [ ] Hard-refresh `https://<user>.github.io/` after ~60 seconds; Home loads.
 - [ ] Walk all 8 URLs: Home, About, Projects, Snake, Hour of Code, Robotics, 2048, Flow Field.
 - [ ] DevTools Network tab on every page: zero 404 responses.
 - [ ] DevTools Console: zero errors.
@@ -177,7 +177,7 @@ Test each page at iPhone SE 375×667, iPad 768×1024, 1440p desktop. Zero horizo
 
 ### Final submission artifacts (per rubric)
 
-1. Live URL — `https://<user>.github.io/SITE-1101/`
+1. Live URL — `https://<user>.github.io/`
 2. Repo URL — `https://github.com/<user>/SITE-1101`
 3. AI chat log URL — raw link to `docs/ai-chat-log.md` on GitHub
 4. Design reference — link to `docs/design-reference.png` on GitHub

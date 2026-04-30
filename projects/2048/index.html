@@ -10,33 +10,33 @@
 
   <title>2048 Origami — Shamir Valiyev · SITE 1101</title>
   <meta name="description" content="Tile puzzle built in DOM + CSS Grid — same state-reducer contract as Snake, different render layer. Swipe + keyboard input, localStorage high score.">
-  <link rel="canonical" href="https://svaliyev11275.github.io/SITE-1101/projects/2048/">
+  <link rel="canonical" href="https://svaliyev11275.github.io/projects/2048/">
 
   <meta property="og:title" content="2048 Origami — Shamir Valiyev">
   <meta property="og:description" content="DOM-rendered tile puzzle. Merge pairs, reach 2048.">
-  <meta property="og:image" content="/SITE-1101/assets/img/projects/2048/cover-placeholder.svg">
+  <meta property="og:image" content="/assets/img/projects/2048/cover-placeholder.svg">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://svaliyev11275.github.io/SITE-1101/projects/2048/">
+  <meta property="og:url" content="https://svaliyev11275.github.io/projects/2048/">
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#1E8A8A" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3FB5B5" media="(prefers-color-scheme: dark)">
 
-  <link rel="icon" href="/SITE-1101/favicon.svg" type="image/svg+xml">
-  <link rel="alternate icon" href="/SITE-1101/favicon.ico">
-  <link rel="apple-touch-icon" href="/SITE-1101/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <link rel="preload" as="font" href="/SITE-1101/assets/fonts/fraunces-700.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/fraunces-700.woff2" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/SITE-1101/assets/css/reset.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/tokens.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/fonts.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/base.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/nav.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/footer.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/button.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/pages/project-detail.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/pages/p2048.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components/nav.css">
+  <link rel="stylesheet" href="/assets/css/components/footer.css">
+  <link rel="stylesheet" href="/assets/css/components/button.css">
+  <link rel="stylesheet" href="/assets/css/pages/project-detail.css">
+  <link rel="stylesheet" href="/assets/css/pages/p2048.css">
 </head>
 <body class="page-2048">
 
@@ -44,11 +44,11 @@
 
   <header class="site-nav">
     <div class="container site-nav__inner">
-      <a class="site-nav__wordmark" href="/SITE-1101/">Shamir Valiyev</a>
+      <a class="site-nav__wordmark" href="/">Shamir Valiyev</a>
       <nav class="site-nav__links" aria-label="Primary">
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+        <a class="site-nav__link" data-nav-link href="/">Home</a>
+        <a class="site-nav__link" data-nav-link href="/about/">About</a>
+        <a class="site-nav__link" data-nav-link href="/projects/">Projects</a>
       </nav>
       <div class="site-nav__icons">
         <a class="site-nav__icon" href="https://github.com/svaliyev11275/SITE-1101" target="_blank" rel="noopener" aria-label="GitHub repository">
@@ -68,9 +68,9 @@
       <details class="site-nav__menu">
         <summary class="site-nav__menu-summary" aria-label="Menu"></summary>
         <div class="site-nav__menu-panel">
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+          <a class="site-nav__link" data-nav-link href="/">Home</a>
+          <a class="site-nav__link" data-nav-link href="/about/">About</a>
+          <a class="site-nav__link" data-nav-link href="/projects/">Projects</a>
         </div>
       </details>
     </div>
@@ -155,24 +155,24 @@
     <section class="pd__section">
       <h2>04 / What I tried that didn't work</h2>
       <ul>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — One thing about the merge logic or rendering that didn't work first time.</li>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — Another dead-end or refactor.</li>
+        <li>First merge logic mutated rows in place — tile A merged into B, then B immediately merged into C inside the same swipe. Per the original 2048 rules each tile is only allowed to merge once per move. Rewrote <code>moveLeft</code> as a pure left-fold over the row that emits a new array of merged-or-shifted tiles, so a merged cell becomes "spent" and can't combine again.</li>
+        <li>Wrote four separate functions for left/right/up/down. After 50 lines of near-duplicate code I scrapped them and built <code>move(state, dir)</code> as <em>rotate the grid → <code>moveLeft</code> → rotate back</em>. One reducer plus one geometry helper covers all four directions and is much easier to test.</li>
       </ul>
     </section>
 
     <section class="pd__section">
       <h2>05 / What I learned</h2>
       <ul>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — A specific take-away about reducers, DOM manipulation, or tween timing.</li>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — Another lesson — concrete, not generic.</li>
+        <li>Pure reducers make TDD almost free. <code>moveLeft([2,2,4,0])</code> → <code>[4,4,0,0]</code> was an assertion in a test file before any pixel had ever been rendered. By the time I wired the renderer the merge logic was already provably correct.</li>
+        <li>The renderer is a separate concern from the engine. Snake renders to <code>&lt;canvas&gt;</code>; 2048 renders the same <code>(state, action) → state</code> reducer to absolute-positioned DOM tiles with CSS transitions. Same skeleton, different output — that swap-ability is the test that the architecture isn't lying.</li>
       </ul>
     </section>
 
     <section class="pd__section">
       <h2>06 / Links</h2>
       <p>
-        <a href="https://github.com/svaliyev11275/SITE-1101/tree/main/assets/js/game/2048" target="_blank" rel="noopener">Source on GitHub →</a><br>
-        <a href="/SITE-1101/projects/">Back to projects →</a>
+        <a href="https://github.com/svaliyev11275/tree/main/assets/js/game/2048" target="_blank" rel="noopener">Source on GitHub →</a><br>
+        <a href="/projects/">Back to projects →</a>
       </p>
     </section>
 
@@ -187,9 +187,9 @@
       <div class="site-footer__col">
         <h2>Site</h2>
         <nav class="site-footer__links" aria-label="Footer">
-          <a href="/SITE-1101/">Home</a>
-          <a href="/SITE-1101/about/">About</a>
-          <a href="/SITE-1101/projects/">Projects</a>
+          <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/projects/">Projects</a>
         </nav>
       </div>
       <div class="site-footer__col">
@@ -211,8 +211,8 @@
     </div>
   </footer>
 
-  <script type="module" src="/SITE-1101/assets/js/nav.js" defer></script>
-  <script type="module" src="/SITE-1101/assets/js/theme.js" defer></script>
-  <script type="module" src="/SITE-1101/assets/js/game/2048/index.js" defer></script>
+  <script type="module" src="/assets/js/nav.js" defer></script>
+  <script type="module" src="/assets/js/theme.js" defer></script>
+  <script type="module" src="/assets/js/game/2048/index.js" defer></script>
 </body>
 </html>

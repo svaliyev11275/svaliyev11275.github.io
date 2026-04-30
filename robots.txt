@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://svaliyev11275.github.io/SITE-1101/sitemap.xml
+Sitemap: https://svaliyev11275.github.io/sitemap.xml

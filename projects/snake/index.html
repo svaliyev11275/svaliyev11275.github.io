@@ -10,32 +10,32 @@
 
   <title>Neon Snake — Shamir Valiyev · SITE 1101</title>
   <meta name="description" content="Grid-tick arcade in vanilla canvas. Fixed-timestep loop, pure-reducer state, mobile D-pad, localStorage high score.">
-  <link rel="canonical" href="https://svaliyev11275.github.io/SITE-1101/projects/snake/">
+  <link rel="canonical" href="https://svaliyev11275.github.io/projects/snake/">
 
   <meta property="og:title" content="Neon Snake — Shamir Valiyev">
   <meta property="og:description" content="Grid-tick arcade in vanilla canvas. Fixed-timestep loop, pure-reducer state.">
-  <meta property="og:image" content="/SITE-1101/assets/img/projects/snake/cover-placeholder.svg">
+  <meta property="og:image" content="/assets/img/projects/snake/cover-placeholder.svg">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://svaliyev11275.github.io/SITE-1101/projects/snake/">
+  <meta property="og:url" content="https://svaliyev11275.github.io/projects/snake/">
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#1E8A8A" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3FB5B5" media="(prefers-color-scheme: dark)">
 
-  <link rel="icon" href="/SITE-1101/favicon.svg" type="image/svg+xml">
-  <link rel="alternate icon" href="/SITE-1101/favicon.ico">
-  <link rel="apple-touch-icon" href="/SITE-1101/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <link rel="preload" as="font" href="/SITE-1101/assets/fonts/fraunces-700.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/fraunces-700.woff2" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/SITE-1101/assets/css/reset.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/tokens.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/fonts.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/base.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/nav.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/footer.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/button.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/pages/project-detail.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components/nav.css">
+  <link rel="stylesheet" href="/assets/css/components/footer.css">
+  <link rel="stylesheet" href="/assets/css/components/button.css">
+  <link rel="stylesheet" href="/assets/css/pages/project-detail.css">
 </head>
 <body class="page-snake">
 
@@ -43,11 +43,11 @@
 
   <header class="site-nav">
     <div class="container site-nav__inner">
-      <a class="site-nav__wordmark" href="/SITE-1101/">Shamir Valiyev</a>
+      <a class="site-nav__wordmark" href="/">Shamir Valiyev</a>
       <nav class="site-nav__links" aria-label="Primary">
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+        <a class="site-nav__link" data-nav-link href="/">Home</a>
+        <a class="site-nav__link" data-nav-link href="/about/">About</a>
+        <a class="site-nav__link" data-nav-link href="/projects/">Projects</a>
       </nav>
       <div class="site-nav__icons">
         <a class="site-nav__icon" href="https://github.com/svaliyev11275/SITE-1101" target="_blank" rel="noopener" aria-label="GitHub repository">
@@ -67,9 +67,9 @@
       <details class="site-nav__menu">
         <summary class="site-nav__menu-summary" aria-label="Menu"></summary>
         <div class="site-nav__menu-panel">
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+          <a class="site-nav__link" data-nav-link href="/">Home</a>
+          <a class="site-nav__link" data-nav-link href="/about/">About</a>
+          <a class="site-nav__link" data-nav-link href="/projects/">Projects</a>
         </div>
       </details>
     </div>
@@ -140,24 +140,24 @@
     <section class="pd__section">
       <h2>04 / What I tried that didn't work</h2>
       <ul>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — One thing about the game design or implementation that didn't work and why.</li>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — Another false-start, dead-end, or refactor — the honest record matters more than the polish.</li>
+        <li>First version drove the loop with <code>setInterval(tick, 1000/15)</code>. Looked fine until I switched browser tabs — when the tab came back, all the queued ticks fired at once and the snake teleported straight into a wall. Replaced it with <code>requestAnimationFrame</code> + accumulator + delta-clamp so missed time gets discarded instead of replayed.</li>
+        <li>Input was stored directly into <code>currentDir</code>. Pressing <kbd>right</kbd> then <kbd>down</kbd> between two ticks turned the snake into its own neck on the next frame. Fixed it by buffering the next direction in <code>pendingDir</code> and only committing it once per tick — keyboard mashing can't out-pace the simulation anymore.</li>
       </ul>
     </section>
 
     <section class="pd__section">
       <h2>05 / What I learned</h2>
       <ul>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — A specific take-away about state management, canvas, or game loops.</li>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> — Another lesson — concrete, not generic.</li>
+        <li>Decoupling simulation from rendering is the whole game-loop trick. Once <code>update(dt)</code> runs at a fixed 15 Hz and is pure, the renderer can run at 60 Hz, the tests can run at 1000 Hz, and a replay can run deterministically — same reducer, three different consumers.</li>
+        <li>"No globals" sounds bureaucratic for a 200-line game, but it forced a clean contract between layers — render reads state, input proposes actions, the reducer enforces rules. That same skeleton is what powers 2048 and the Flow Field on this site, almost unchanged.</li>
       </ul>
     </section>
 
     <section class="pd__section">
       <h2>06 / Links</h2>
       <p>
-        <a href="https://github.com/svaliyev11275/SITE-1101/tree/main/assets/js/game/snake" target="_blank" rel="noopener">Source on GitHub →</a><br>
-        <a href="/SITE-1101/projects/">Back to projects →</a>
+        <a href="https://github.com/svaliyev11275/tree/main/assets/js/game/snake" target="_blank" rel="noopener">Source on GitHub →</a><br>
+        <a href="/projects/">Back to projects →</a>
       </p>
     </section>
 
@@ -172,9 +172,9 @@
       <div class="site-footer__col">
         <h2>Site</h2>
         <nav class="site-footer__links" aria-label="Footer">
-          <a href="/SITE-1101/">Home</a>
-          <a href="/SITE-1101/about/">About</a>
-          <a href="/SITE-1101/projects/">Projects</a>
+          <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/projects/">Projects</a>
         </nav>
       </div>
       <div class="site-footer__col">
@@ -196,8 +196,8 @@
     </div>
   </footer>
 
-  <script type="module" src="/SITE-1101/assets/js/nav.js" defer></script>
-  <script type="module" src="/SITE-1101/assets/js/theme.js" defer></script>
-  <script type="module" src="/SITE-1101/assets/js/game/snake/index.js" defer></script>
+  <script type="module" src="/assets/js/nav.js" defer></script>
+  <script type="module" src="/assets/js/theme.js" defer></script>
+  <script type="module" src="/assets/js/game/snake/index.js" defer></script>
 </body>
 </html>

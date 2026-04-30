@@ -36,3 +36,16 @@ assets/img/source/
 !favicon.png
 !apple-touch-icon.png
 !assets/img/**/*.png
+
+# Local dev helpers (not part of GitHub Pages deploy)
+.serve.py
+.jsonl-to-md.py
+.deploy.py
+.deploy.tar.gz
+
+# Course brief PDF (instructor copyright — student keeps local)
+SITE_1101_*.pdf
+*.pdf
+
+# AI chat log (private — submitted to instructor directly, not on public GitHub)
+docs/ai-chat-log.md

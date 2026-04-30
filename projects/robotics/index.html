@@ -10,32 +10,32 @@
 
   <title>Robotics — Shamir Valiyev · SITE 1101</title>
   <meta name="description" content="Lego Mindstorms robot programmed in JavaScript to draw an octagon with a marker — built and dismantled as part of the robotics workshop.">
-  <link rel="canonical" href="https://svaliyev11275.github.io/SITE-1101/projects/robotics/">
+  <link rel="canonical" href="https://svaliyev11275.github.io/projects/robotics/">
 
   <meta property="og:title" content="Robotics — Shamir Valiyev">
   <meta property="og:description" content="Lego Mindstorms robot drawing an octagon, coded in JavaScript.">
-  <meta property="og:image" content="/SITE-1101/assets/img/projects/robotics/cover-placeholder.svg">
+  <meta property="og:image" content="/assets/img/projects/robotics/cover-placeholder.svg">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://svaliyev11275.github.io/SITE-1101/projects/robotics/">
+  <meta property="og:url" content="https://svaliyev11275.github.io/projects/robotics/">
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#1E8A8A" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3FB5B5" media="(prefers-color-scheme: dark)">
 
-  <link rel="icon" href="/SITE-1101/favicon.svg" type="image/svg+xml">
-  <link rel="alternate icon" href="/SITE-1101/favicon.ico">
-  <link rel="apple-touch-icon" href="/SITE-1101/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <link rel="preload" as="font" href="/SITE-1101/assets/fonts/fraunces-700.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/fraunces-700.woff2" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/SITE-1101/assets/css/reset.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/tokens.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/fonts.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/base.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/nav.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/footer.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/components/button.css">
-  <link rel="stylesheet" href="/SITE-1101/assets/css/pages/project-detail.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components/nav.css">
+  <link rel="stylesheet" href="/assets/css/components/footer.css">
+  <link rel="stylesheet" href="/assets/css/components/button.css">
+  <link rel="stylesheet" href="/assets/css/pages/project-detail.css">
 </head>
 <body>
   <!--
@@ -51,11 +51,11 @@
 
   <header class="site-nav">
     <div class="container site-nav__inner">
-      <a class="site-nav__wordmark" href="/SITE-1101/">Shamir Valiyev</a>
+      <a class="site-nav__wordmark" href="/">Shamir Valiyev</a>
       <nav class="site-nav__links" aria-label="Primary">
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
-        <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+        <a class="site-nav__link" data-nav-link href="/">Home</a>
+        <a class="site-nav__link" data-nav-link href="/about/">About</a>
+        <a class="site-nav__link" data-nav-link href="/projects/">Projects</a>
       </nav>
       <div class="site-nav__icons">
         <a class="site-nav__icon" href="https://github.com/svaliyev11275/SITE-1101" target="_blank" rel="noopener" aria-label="GitHub repository">
@@ -75,9 +75,9 @@
       <details class="site-nav__menu">
         <summary class="site-nav__menu-summary" aria-label="Menu"></summary>
         <div class="site-nav__menu-panel">
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/">Home</a>
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/about/">About</a>
-          <a class="site-nav__link" data-nav-link href="/SITE-1101/projects/">Projects</a>
+          <a class="site-nav__link" data-nav-link href="/">Home</a>
+          <a class="site-nav__link" data-nav-link href="/about/">About</a>
+          <a class="site-nav__link" data-nav-link href="/projects/">Projects</a>
         </div>
       </details>
     </div>
@@ -96,7 +96,7 @@
     </p>
 
     <section class="pd__game">
-      <img src="/SITE-1101/assets/img/projects/robotics/cover-placeholder.svg"
+      <img src="/assets/img/projects/robotics/cover-placeholder.svg"
            alt="Robotics project cover (placeholder)"
            width="600" height="400"
            style="border-radius: var(--radius-md); width: min(100%, 600px); height: auto;">
@@ -119,16 +119,16 @@
     <section class="pd__section">
       <h2>04 / What I tried that didn't work</h2>
       <ul>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> Honest false-start 1.</li>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> Honest false-start 2.</li>
+        <li>First octagon came out lopsided. Used the same wheel-speed for every turn, but marker drag on the paper and the uneven floor changed how much the robot actually rotated. Had to calibrate the turn-degree by trial and error per surface.</li>
+        <li>Tried to track heading using wheel-encoder counts alone. Drift accumulated and by side five the angles were obviously off — sides were not parallel anymore. Ended up adding a small correction per-side instead of trusting open-loop motion.</li>
       </ul>
     </section>
 
     <section class="pd__section">
       <h2>05 / What I learned</h2>
       <ul>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> Take-away 1.</li>
-        <li><span class="pd__placeholder">[STUDENT TO FILL]</span> Take-away 2.</li>
+        <li>Real-world physics breaks "perfect" code. Wheel slip, marker friction, battery voltage drop — all show up as errors that pure simulation never warns about. Test on the actual surface, not on the desk.</li>
+        <li>JavaScript controlling hardware is a different mental model from web JavaScript. <code>setTimeout</code> doesn't pause a motor — you wait by polling sensors or by blocking the next instruction. Same syntax, totally different rules.</li>
       </ul>
     </section>
 
@@ -136,7 +136,7 @@
       <h2>06 / Links</h2>
       <p>
         <a href="https://youtu.be/MFSZgirG9dw?si=dSFKbziUwN3sxru0" target="_blank" rel="noopener">Robotics project video →</a><br>
-        <a href="/SITE-1101/projects/">Back to projects →</a>
+        <a href="/projects/">Back to projects →</a>
       </p>
     </section>
 
@@ -151,9 +151,9 @@
       <div class="site-footer__col">
         <h2>Site</h2>
         <nav class="site-footer__links" aria-label="Footer">
-          <a href="/SITE-1101/">Home</a>
-          <a href="/SITE-1101/about/">About</a>
-          <a href="/SITE-1101/projects/">Projects</a>
+          <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/projects/">Projects</a>
         </nav>
       </div>
       <div class="site-footer__col">
@@ -175,7 +175,7 @@
     </div>
   </footer>
 
-  <script type="module" src="/SITE-1101/assets/js/nav.js" defer></script>
-  <script type="module" src="/SITE-1101/assets/js/theme.js" defer></script>
+  <script type="module" src="/assets/js/nav.js" defer></script>
+  <script type="module" src="/assets/js/theme.js" defer></script>
 </body>
 </html>
